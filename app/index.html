@@ -48,8 +48,8 @@
 .dcal{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:50%}
 .dcal svg.i{width:18px;height:18px}.dcal:hover{color:var(--plum);background:var(--bg2)}
 .lrow .dpk .dtx{border:0;background:transparent;padding-left:0;min-height:28px}
-.lrow .dpk .dtx{padding-right:0}.lrow .dpk .dcal{display:none}.lrow .dpk input[type=date]{left:-36px;right:auto;width:34px!important;min-width:34px!important;height:40px!important}
-.lrow:has(.dpk) .li{color:var(--rose)}
+.lrow:has(.dpk) .li{cursor:pointer}
+@media(max-width:600px){.lrows .ldate,.lrows .ltime{grid-column:1/-1}}
 html{scroll-padding-top:80px}
 body{margin:0;color:var(--ink);font:var(--fbw) 16px/1.55 var(--fb);overflow-x:clip;min-height:100vh;background:radial-gradient(circle at 0 0,var(--ld1),transparent 42%),radial-gradient(circle at 100% 70%,var(--ld2),transparent 45%),radial-gradient(circle at 60% 20%,var(--bg2) 0,transparent 50%),var(--bg);background-attachment:fixed}
 h1,h2,h3{font-family:var(--fh);color:var(--plum);margin:0;line-height:1.1;text-wrap:balance;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 1}
@@ -198,6 +198,9 @@ main{position:relative;z-index:1}
 #splash img{height:min(92dvh,760px);max-width:96vw;object-fit:contain;border-radius:28px;box-shadow:0 20px 60px rgba(176,72,116,.25)}
 #splash p{position:absolute;bottom:4dvh;margin:0;font-weight:700;color:#953563;background:rgba(255,255,255,.75);padding:8px 18px;border-radius:999px}
 #splash.out{opacity:0;pointer-events:none}
+#splash{overflow:hidden}#splash::before{content:"";position:absolute;inset:-60px;background:var(--spbg,none) center/cover no-repeat;filter:blur(40px) saturate(1.1);opacity:.5}
+#splash img,#splash p{position:relative;z-index:1}#splash p{position:absolute;bottom:calc(4dvh + env(safe-area-inset-bottom,0px))}
+@media(max-aspect-ratio:4/5){#splash img{width:100vw;height:100vh;height:100dvh;max-width:none;object-fit:cover;object-position:center 40%;border-radius:0;box-shadow:none}}
 #splash{animation:splashOut .5s ease 3.2s forwards}@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 h2,h3{font-style:italic}
 input.ck{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:0;background:var(--rose);display:inline-grid;cursor:pointer;flex:none;margin:0;
@@ -1150,8 +1153,8 @@ function vCreate(){if(!W)newW();if(W.step===4)W.step=5;if(W.step===5&&!W.plan)W.
  if(s===1){const lr=(icon,label,inner,c='')=>`<label class="lrow ${c}"><span class="li">${ic(icon)}</span><span><small>${label}</small>${inner}</span></label>`;
   h+=`<h4 class="qh" style="margin-top:0">Event details</h4><div class="lrows">
   ${lr('flag','Event name *',`<input data-w="name" value="${esc(W.name)}" placeholder="e.g. Noah's 2nd Birthday">`,'full')}
-  ${lr('cal','Date *',`<input type="date" data-w="date" value="${esc(W.date)}">`)}
-  ${lr('clock','Time',timeSel('data-w="time" aria-label="Time"',W.time,'No set time'))}
+  ${lr('cal','Date *',`<input type="date" data-w="date" value="${esc(W.date)}">`,'ldate')}
+  ${lr('clock','Time',timeSel('data-w="time" aria-label="Time"',W.time,'No set time'),'ltime')}
   ${lr('family','Where',`<select data-w="venue">${VENUES.map(v=>`<option ${W.venue===v?'selected':''}>${v}</option>`).join('')}</select>`)}
   ${lr('pin','Venue name',`<input data-w="location" value="${esc(W.location)}" placeholder="Garden Venue">`)}
   ${lr('other','Theme',`<input data-w="theme" value="${esc(W.theme)}" placeholder="Enchanted">`)}
@@ -1329,7 +1332,8 @@ function enhanceDates(root){root.querySelectorAll('input[type=date]:not([data-dp
  tx.addEventListener('change',commit);tx.addEventListener('blur',commit);tx.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();ev.stopPropagation();commit()}});
  const sync=()=>{tx.value=inp.value?fdate(inp.value):''};inp.addEventListener('change',sync);inp.addEventListener('input',sync);
  inp.addEventListener('click',ev=>{ev.stopPropagation();try{inp.showPicker&&inp.showPicker()}catch(x){}});
- cb.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();try{inp.showPicker()}catch(x){inp.focus()}})})}
+ const open=ev=>{ev.preventDefault();ev.stopPropagation();try{inp.showPicker()}catch(x){inp.focus();try{inp.click()}catch(y){}}};cb.addEventListener('click',open);
+ const li=w.closest('.lrow')?.querySelector('.li');if(li&&!li.dataset.dpk){li.dataset.dpk='1';li.setAttribute('role','button');li.setAttribute('aria-label','Open calendar');li.addEventListener('click',open)}})}
 function qaddDlg(pre){const evs=upcoming().filter(e=>!e.masked);if(!evs.length)return toast('Create an event first ♡');
  $('#dlg').innerHTML=`<div class="dlg"><div style="text-align:left"><h3 style="font-size:26px;margin-bottom:10px;text-align:center">Add a to-do</h3><div class="form" style="grid-template-columns:1fr"><label class="f">For which celebration?<select id="qa-ev">${evs.map(e=>`<option value="${esc(e.id)}" ${e.id===pre?'selected':''}>${esc(e.name)}</option>`).join('')}</select></label><label class="f">What needs doing?<input id="qa-t" placeholder="e.g. Confirm photographer"></label><label class="f">Due date<input type="date" id="qa-d"></label></div><div class="nav" style="justify-content:center"><button class="btn ghost" data-act="dlg-no">Cancel</button><button class="btn" data-act="qa-ok">Add to-do</button></div></div></div>`;enhanceDates($('#dlg'));setTimeout(()=>$('#qa-t')?.focus(),30)}
 
@@ -1674,7 +1678,7 @@ app.addEventListener('change',ev=>{const t=ev.target,id=t.dataset.id,e=EV[id];
  if(t.dataset.ef){const f=t.dataset.ef;e[f]=t.type==='checkbox'?t.checked:t.value;if(f==='name'&&!e.name)e.name='Untitled celebration';save(e);if(f==='budget'||f==='yearly'||f==='date')render();else toast('Saved ♡')}});
 
 /* ===== boot ===== */
-applyDN();(()=>{let seen=false;try{seen=sessionStorage.getItem('fh-splash')==='1';sessionStorage.setItem('fh-splash','1')}catch(e){}if(seen)return;const sp=$('#splash');$('#splashimg').src=IMGS('m-splash.webp');sp.hidden=false;const bye=()=>{sp.classList.add('out');setTimeout(()=>sp.hidden=true,500)};sp.addEventListener('click',bye);setTimeout(bye,2600)})();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();applyNames();applyLook();if(view()==='create')newW();if(!window.claude?.use)maybeWelcome();else setTimeout(()=>{if(!col)maybeWelcome()},8000);render();
+applyDN();(()=>{let seen=false;try{seen=sessionStorage.getItem('fh-splash')==='1';sessionStorage.setItem('fh-splash','1')}catch(e){}if(seen)return;const sp=$('#splash');{const su=IMGS('m-splash.webp');$('#splashimg').src=su;sp.style.setProperty('--spbg','url("'+su+'")')}sp.hidden=false;const bye=()=>{sp.classList.add('out');setTimeout(()=>sp.hidden=true,500)};sp.addEventListener('click',bye);setTimeout(bye,2600)})();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();applyNames();applyLook();if(view()==='create')newW();if(!window.claude?.use)maybeWelcome();else setTimeout(()=>{if(!col)maybeWelcome()},8000);render();
 (async()=>{if(!window.claude?.use)return;
  claude.use('sample').then(s=>{sampler=s||null}).catch(()=>{});claude.use('downloads').then(d=>{DL=d||null}).catch(()=>{});claude.use('assets').then(a=>{ASSETS=a||null}).catch(()=>{});claude.use('desktop').then(async d=>{DK=d||null;try{DKstate=(await d?.install?.state?.())||''}catch(e){DKstate=''}if(view()==='settings')softRender()}).catch(()=>{});
  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;

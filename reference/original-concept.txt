@@ -1,0 +1,212 @@
+I envision FairyHost as your own little magical event-planning assistant. Think of it as having a personal event coordinator who helps you plan everything, remembers every deadline, tracks your spending, and makes sure nothing gets forgotten.
+
+It will have the same enchanting identity as Pixies, but with its own personality: the fairy who makes every celebration magical.
+✨ Introducing FairyHost
+A NEW BRANCH OF THE PIXIES COLLECTION
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+17
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Tagline: Plan the magic. Celebrate the moments.
+1. Main app structure
+I suggest these five main navigation tabs:
+Home
+Overview
+
+Calendar
+All events
+
+My Plans
+Tasks & bookings
+
+My Budget
+Expenses
+
+Memories
+Past events
+
+
+
+2. Home dashboard
+
+
+
+
+
+
+
+
+etsy.com
+
+
+Your home screen should show:
+- A warm welcome: "Hello, little host! What magic are we planning today?"
+- A prominent + Create My Event button.
+- Upcoming celebrations.
+- Events happening this month.
+- Tasks due soon.
+- Pending bookings and payments.
+- Budget overview.
+- A little fairy reminder with encouraging messages.
+3. Create My Event – the heart of FairyHost
+This is where I want to make FairyHost particularly clever.
+
+Instead of showing you one overwhelming form, it will guide you through the planning process, adapting the questions depending on the size and type of event.
+Let's Create Some Magic!
+Tell us about the celebration you're dreaming of.
+
+
+What are we celebrating?
+🎂
+Birthday
+
+
+💕
+Anniversary
+
+
+🌷
+Date Day
+
+
+🏡
+Family Day
+
+
+🎀
+Girl's Day Out
+
+
+🎲
+Game Night
+
+
+🦋
+Mini Reunion
+
+
+✨
+Other Event
+
+
+
+
+What kind of celebration?
+- Intimate gathering
+- Small celebration
+- Medium event
+- Grand celebration
+The event size determines how many planning sections FairyHost will suggest.
+The event questionnaire
+I would divide it into these sections:
+Section	What FairyHost asks
+Event details	Name, date, time, location, theme, dress code
+Guests	Guest list, invitations, RSVP, number of attendees
+Venue	Home, restaurant, hotel, outdoor venue, overseas
+Food & drinks	Catering, restaurant, menu, cake, beverages
+Decorations	Flowers, balloons, backdrop, table setup
+Entertainment	Host, DJ, photographer, photobooth, games
+Shopping	Giveaways, gifts, outfits, party supplies
+Activities	Games, itineraries, surprises, other experiences
+Travel	Flights, accommodation, transport, travel documents
+Budget	Estimated budget, actual spending, payment deadlines
+
+Every section should allow you to add your own custom items.
+
+The clever part: If you select a small dinner gathering, FairyHost won't force you to fill in photographer, photobooth, giveaways and decorations. If you select a grand birthday celebration, it will recommend a more comprehensive checklist.
+4. Event planner dashboard
+Every event gets its own dedicated workspace.
+
+
+
+
+
+
+
+
+hoyolab.com
+
+
+Inside each event:
+- Event overview and countdown.
+- Complete to-do list.
+- Booking tracker.
+- Shopping list.
+- Guest list and RSVP tracker.
+- Budget tracker.
+- Event itinerary.
+- Theme and inspiration board.
+- Important documents and booking confirmations.
+Each task should have a due date, priority, status, estimated cost and actual cost.
+5. Main calendar – all celebrations in one place
+
+
+
+
+
+
+
+
+canva.com
+
+
+Your calendar will have a monthly view showing all upcoming events.
+
+For example:
+- January – Family Game Night
+- February – Valentine's Date
+- March – Mom's Birthday
+- June – Family Holiday
+- October – Noah's Birthday
+- December – Christmas Gathering
+Recurring events will have a special option:
+
+Is this a yearly event?
+
+If yes, FairyHost will let you repeat it annually and carry forward useful information such as guest lists, themes, vendor details and previous budgets, while allowing you to change the new year's arrangements.
+
+6. Let's establish the first interactive version!
+I suggest we build FairyHost in this order:
+1. Home dashboard and navigation.
+2. Create My Event wizard.
+3. Individual event planning workspace.
+4. Monthly calendar.
+5. To-do and booking tracker.
+6. Budget and expense tracker.
+7. Memories and recurring events.
+One important design decision: FairyHost should be more than a pretty planner. It should actually help you manage the entire event from the first idea until the last guest goes home. 🩷
+
+Let's begin with the FairyHost home screen and the Create My Event experience, keeping the Pixies pastel fairy aesthetic, delicate illustrations, blush-pink backgrounds, floral borders and enchanting typography.

@@ -1,0 +1,10 @@
+FairyHost, by Pixies
+Copyright (c) 2026 Gladys. All rights reserved.
+
+This software, its design, artwork, fairy characters and text are the
+private property of the owner. No permission is given to copy, modify,
+publish, distribute, sublicense or sell any part of it without the
+owner's written consent.
+
+The fonts in app/fonts/ are by their authors and are used under the
+SIL Open Font Licence; their licence files are included there.

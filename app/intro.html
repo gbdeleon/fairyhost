@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introducing FairyHost by Pixies</title>
+<meta name="description" content="Your little fairy party planner. Plan the magic. Celebrate the moments.">
+<meta name="theme-color" content="#FCE6EF">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FairyHost by Pixies">
+<meta property="og:title" content="FairyHost by Pixies ✨">
+<meta property="og:description" content="Your little fairy party planner. Tap to watch the intro ♡">
+<meta property="og:url" content="https://fairyhost-app.vercel.app/intro.html">
+<meta property="og:image" content="https://fairyhost-app.vercel.app/share.jpg">
+<meta property="og:image:secure_url" content="https://fairyhost-app.vercel.app/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Poppy the fairy among pink flowers, with the words Introducing FairyHost by Pixies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Introducing FairyHost by Pixies ✨">
+<meta name="twitter:description" content="Your little fairy party planner.">
+<meta name="twitter:image" content="https://fairyhost-app.vercel.app/share.jpg">
+<style>
+@font-face{font-family:GV;src:url(/fonts/great-vibes.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Quicksand;src:url(/fonts/quicksand.woff2) format("woff2");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Quicksand,system-ui,sans-serif;color:#5A2E44;display:flex;flex-direction:column;align-items:center;
+  padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(600px 500px at 10% 0%,#FFE3EE,transparent 70%),radial-gradient(600px 600px at 100% 100%,#EEDDF8,transparent 70%),linear-gradient(170deg,#FFF3F7,#FCE6EF 55%,#F6E4F4) fixed}
+h1{font:400 clamp(48px,13vw,66px)/1 GV,cursive;color:#7A264E;margin:0;text-align:center}
+.by{font:800 14px Quicksand,sans-serif;color:#D9668F;letter-spacing:.04em;margin:2px 0 14px;text-align:center}
+.frame{position:relative;width:min(100%,400px,calc((100svh - 230px) * 9 / 16));aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#FCE6EF;
+  box-shadow:0 24px 50px -24px rgba(122,38,78,.6),0 0 0 6px #fff}
+video{width:100%;height:100%;display:block;object-fit:cover}
+.snd{position:absolute;right:12px;top:12px;border:0;border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.92);color:#7A264E;font:800 13px Quicksand,sans-serif;cursor:pointer;box-shadow:0 6px 16px -8px rgba(122,38,78,.7)}
+.snd[hidden]{display:none}
+.go{margin-top:18px;display:inline-block;text-decoration:none;color:#fff;font:800 18px Quicksand,sans-serif;padding:16px 34px;border-radius:999px;
+  background:linear-gradient(135deg,#E98AAE,#C24E7C);box-shadow:0 14px 26px -12px #C24E7C}
+.go:active{transform:scale(.97)}
+.note{font-size:13px;opacity:.7;margin-top:10px;text-align:center}
+.tip{max-width:400px;margin:14px auto 0;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.75);font-size:13.5px;line-height:1.45;text-align:center;box-shadow:0 8px 20px -14px rgba(0,0,0,.35)}
+.tip b{font-weight:800}
+</style>
+</head>
+<body>
+  <h1>FairyHost</h1>
+  <div class="by">by Pixies</div>
+  <div class="frame">
+    <video id="v" src="/intro.mp4" poster="/intro-poster.jpg" autoplay muted playsinline loop preload="auto" controls></video>
+    <button class="snd" id="snd" type="button">🔊 Tap for sound</button>
+  </div>
+  <a class="go" href="/">Open FairyHost ✨</a>
+  <p class="note">Plan the magic. Celebrate the moments. ♡</p>
+  <p class="tip">📲 <b>Keep FairyHost on your phone:</b> tap <b>Open FairyHost</b>, then<br><b>iPhone:</b> Share → Add to Home Screen<br><b>Android:</b> ⋮ menu → Add to Home screen</p>
+<script>
+  var v = document.getElementById("v"), s = document.getElementById("snd");
+  s.addEventListener("click", function () { v.muted = false; v.currentTime = 0; v.play(); s.hidden = true; });
+  v.addEventListener("volumechange", function () { if (!v.muted) s.hidden = true; });
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+</script>
+</body>
+</html>

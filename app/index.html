@@ -600,6 +600,24 @@ select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
 .mmpop button:hover{background:var(--bg2)}.mmpop button svg.i{width:17px;height:17px;color:var(--rose)}
 .mmpop .del,.mmpop .del svg.i{color:var(--late)}
 .memyr{display:flex;justify-content:flex-end;margin:0 0 10px}
+.px-foot{text-align:center;margin:28px 0 8px}.px-foot button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:#b9899f;cursor:pointer;letter-spacing:.03em;padding:6px 10px}
+.px-ov{position:fixed;inset:0;z-index:9999;background:rgba(90,30,60,.28);display:grid;place-items:center;padding:20px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.px-ov[hidden]{display:none}
+.px-card{background:#fffafc;border-radius:28px;max-width:340px;width:100%;padding:24px 24px 18px;text-align:center;box-shadow:0 20px 60px rgba(120,40,80,.3);font-family:Quicksand,system-ui,sans-serif;color:#5b2340}
+.px-card .px-t{font-family:"Great Vibes","Caveat",cursive;font-size:56px;line-height:1.05;color:#953563}.px-card h3{margin:6px 0 4px;font-size:20px;color:#7A264E;font-family:inherit}.px-card p{margin:0 0 16px;font-size:15px;line-height:1.5}
+.px-go{display:inline-block;text-decoration:none;color:#fff!important;font-weight:700;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#d97ca0,#b84f7b);box-shadow:0 8px 20px rgba(184,79,123,.28)}
+.px-x{display:block;margin:12px auto 0;border:0;background:none;color:#a77890;font:inherit;font-size:14px;cursor:pointer}
+
+/* mobile: never scroll sideways; iOS date/time boxes fit their space */
+html,body{max-width:100%;overflow-x:hidden}
+#app,main{overflow-x:clip}
+input[type=date],input[type=time],input[type=datetime-local],select{min-width:0;max-width:100%;box-sizing:border-box}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%}
+.form>*,.form .f{min-width:0}
+.lockdd summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+.lockdd summary::-webkit-details-marker{display:none}
+.lockdd summary h4{margin:0;white-space:nowrap;display:flex;align-items:center;gap:8px}.lockdd summary h4 svg.i{width:18px;height:18px;color:var(--rose)}
+.lockdd summary .cv{margin-left:auto;width:18px;height:18px;transition:transform .2s}.lockdd[open] summary .cv{transform:rotate(180deg)}
+.lockdd[open] summary{margin-bottom:10px}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -1343,10 +1361,10 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   <label class="f full">Notes & inspiration<textarea data-ef="notes" data-id="${esc(e.id)}">${esc(e.notes)}</textarea></label>
   ${(n!=null&&n<=0)||e.celebrated?`<label class="f full">Memories from the day<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="What made it magical?">${esc(e.memory)}</textarea></label><div class="full"><b class="sm" style="color:var(--plum)">Photos from the day</b>${photosBlock(e)}</div>`:''}</div>
   <div class="nav" style="margin-top:14px"><button class="btn ghost" data-act="dsave" data-id="${esc(e.id)}" data-cancel="1">Cancel</button><button class="btn" data-act="dsave" data-id="${esc(e.id)}">Save details</button></div>
-  <div class="sec"><h4>Surprise lock</h4><p class="sm" style="margin:0 0 10px">${e.lock?'This event is locked. Its name and details stay hidden everywhere in FairyHost until you unlock it.':'Planning a surprise? Lock this event with a password.'}</p>
+  <details class="sec lockdd"><summary><h4>${ic('lock')} Surprise lock</h4>${e.lock?'<span class="chip">On</span>':''}<svg class="i cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p class="sm" style="margin:0 0 10px">${e.lock?'This event is locked. Its name and details stay hidden everywhere in FairyHost until you unlock it.':'Planning a surprise? Lock this event with a password.'}</p>
   <div class="form"><label class="f">${e.lock?'New password':'Password'}<input type="password" id="lp1" autocomplete="new-password"></label><label class="f">Confirm password<input type="password" id="lp2" autocomplete="new-password"></label><label class="f full">Hint (optional)<input id="lph" value="${esc(e.lock?.hint||'')}"></label></div>
   <div class="nav" style="margin-top:12px">${e.lock?`<button class="btn ghost" data-act="lockoff" data-id="${esc(e.id)}">Remove lock</button>`:'<span></span>'}<button class="btn" data-act="lockset" data-id="${esc(e.id)}">${ic('lock')} ${e.lock?'Change password':'Lock this event'}</button></div>
-  <p class="sm muted" style="margin:10px 0 0">The lock hides the event inside FairyHost. It's a privacy curtain, not encryption.</p></div>
+  <p class="sm muted" style="margin:10px 0 0">The lock hides the event inside FairyHost. It's a privacy curtain, not encryption.</p></details>
   <div class="nav">${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan next year's ${esc(TN[e.type]||'event')}</button>`:'<span></span>'}<button class="btn danger" data-act="edel" data-id="${esc(e.id)}">Delete event</button></div>`}
  return h+'</section>'}
 function taskRow(e,t){const a=`data-id="${esc(e.id)}" data-t="${esc(t.id)}"`;return `<div class="task ${t.status==='done'?'done':''}">
@@ -1549,7 +1567,7 @@ function vSettings(){const dn=dnGet(),evs=Object.values(EV),nt=evs.reduce((a,e)=
   <div class="srow">${ic('memo')}<span class="srl">${evs.length} event${evs.length===1?'':'s'} · ${nt} to-dos · ${starTotal()}★<small>${mode==='db'?'Saved privately to your Claude account, on every device.':'Saved in this browser on this device.'}${locked?` ${locked} locked surprise${locked>1?'s are':' is'} left out of downloads.`:''}</small></span></div>
   ${dt('data','list','Backup & restore','Download, copy or restore your plans',`<div class="sbtns"><button class="btn" data-act="dljson">Download backup (.json)</button><button class="btn soft" data-act="dlcsv">Download to-dos (.csv)</button><button class="btn ghost" data-act="copyjson">Copy backup</button><label class="btn ghost" style="cursor:pointer">Restore from backup<input type="file" accept=".json,application/json" id="restore" hidden></label></div>
   <div class="sbtns" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">${samples?`<button class="btn ghost" data-act="rmsample">Remove ${samples} sample plan${samples>1?'s':''}</button>`:''}<button class="btn danger" data-act="erase">Erase all data & start fresh</button></div>`)}
- </section>`}
+ </section><p class="px-foot"><button type="button" data-px>Made with ♡ by Pixies</button></p>`}
 let DL=null,DK=null,DKstate='';
 function installPanel(){const live=!!window.claude?.use;
  const desk=DKstate==='available'?`<button class="btn" data-act="install">${ic('plus')} Install as a desktop app</button>`:DKstate==='installed'?`<button class="btn soft" data-act="openapp">Open the FairyHost desktop app</button>`:'';
@@ -1778,6 +1796,8 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&
 document.addEventListener('click',ev=>{if(!ev.target.closest('.mmwrap'))document.querySelectorAll('.mmpop:not([hidden])').forEach(x=>x.hidden=true);document.querySelectorAll('details.sortdd[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false})});
 const go=()=>document.querySelectorAll('textarea.itn').forEach(fit);
 new MutationObserver(()=>requestAnimationFrame(go)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',go)})();
+document.addEventListener('click',e=>{const o=document.getElementById('pxOv');if(!o)return;if(e.target.closest('[data-px]')){o.hidden=false;return}if(e.target.closest('[data-pxclose]')||e.target===o)o.hidden=true});
 </script>
+<div class="px-ov" id="pxOv" hidden><div class="px-card" role="dialog" aria-label="Pixies"><div class="px-t">Pixies</div><h3>Loving FairyHost? ✨</h3><p>Visit Pixies to discover a whole world of magic.</p><a class="px-go" href="https://pixies-world.vercel.app/" target="_blank" rel="noopener">Visit Pixies ✨</a><button class="px-x" type="button" data-pxclose>Maybe later</button></div></div>
 </body>
 </html>

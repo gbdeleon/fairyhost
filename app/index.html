@@ -808,6 +808,7 @@ main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 <div class="toast" id="toast" role="status"></div>
 <div id="dlg"></div>
 
+<script src="card.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1012,16 +1013,15 @@ function timeSel(attrs,val,blank){const v=val||'',opts=SLOTS.includes(v)||!v?SLO
  return `<select ${attrs}>${blank!=null?`<option value="" ${v?'':'selected'}>${blank}</option>`:''}${opts.map(t=>`<option value="${t}" ${t===v?'selected':''}>${niceTime(t)}</option>`).join('')}</select>`}
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function niceTime(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`}
-function inviteText(e,g){const first=g?(g.name.trim().split(/\s+/)[0]||'there'):'[Name]',d=pd(e.date);
- const venue=(e.location||'').trim()||(e.venue||'').trim()||'To be confirmed';
- return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${e.name}! 🎉\n📅 Date: ${d?WD[d.getDay()]+', '+fdate(e.date):'To be confirmed'}\n⏰ Time: ${e.time?niceTime(e.time):'To be confirmed'}\n📍 Venue: ${venue}${(e.dress||'').trim()?`\n👗 Dress code: ${e.dress.trim()}`:''}${(e.gnote||'').trim()?`\n❗ Note: ${e.gnote.trim()}`:''}\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨`}
+function inviteText(e,g){const first=g?(g.name.trim().split(/\s+/)[0]||'there'):'[Name]',nm=lsLocked(e)?'a little surprise ♡':e.name;
+ return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${nm}! 🎉\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨\n\n💌 Your invitation: ${inviteLink(e,g)}`}
 function inviteDlg(eid,gid){const e=EV[eid];if(!e)return;const gs=e.guests||[];let g=gs.find(x=>x.id===gid)||(gid===''?null:gs[0])||null;
  const draw=()=>{const txt=inviteText(e,g),u=encodeURIComponent(txt);
   $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">✉ RSVP invitation</h3><p class="sm muted" style="margin:0 0 12px">For ${esc(e.name)}. Pick a guest, adjust anything you like, then send it your way.</p>
   ${gs.length?`<label class="f">Guest<select id="invg">${gs.map(x=>`<option value="${esc(x.id)}" ${g&&g.id===x.id?'selected':''}>${esc(x.name)}${x.sent?' ✉':''}</option>`).join('')}<option value="" ${g?'':'selected'}>Everyone (I'll add the name)</option></select></label>`:`<p class="sm muted">Add guests on this tab and their first names will fill in for you. For now the message says [Name].</p>`}
-  <label class="f">Message<textarea id="invtxt" rows="10">${esc(txt)}</textarea></label>
+  <label class="f">Message<textarea id="invtxt" rows="9">${esc(txt)}</textarea></label>
   ${(!e.time||![e.venue,e.location].some(x=>(x||'').trim()))?`<p class="sm invwarn">Tip: add the ${[!e.time&&'time',![e.venue,e.location].some(x=>(x||'').trim())&&'venue'].filter(Boolean).join(' and ')} on the Details tab and it will fill in here.</p>`:''}
-  <div class="invact"><button class="btn" data-act="invcard">💌 Invitation card</button><button class="btn soft" data-act="invcopy">Copy message</button><a class="btn soft" id="invwa" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="btn soft" data-act="invshare">Share…</button>':''}<button class="btn ghost" data-act="dlg-no">Close</button></div></div></div>`;
+  <div class="invact"><button class="btn" data-act="invcopy">Copy message</button><a class="btn soft" id="invwa" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="btn soft" data-act="invshare">Share…</button>':''}<button class="btn soft" data-act="invcard">💌 Preview card</button><button class="btn ghost" data-act="dlg-no">Close</button></div></div></div>`;
   const ta=$('#invtxt'),fix=()=>{const v=encodeURIComponent(ta.value);$('#invwa').href='https://wa.me/?text='+v};ta.addEventListener('input',fix);
   const sel=$('#invg');if(sel)sel.addEventListener('change',()=>{g=gs.find(x=>x.id===sel.value)||null;draw()});
   const mark=()=>{if(g&&!g.sent){g.sent=ymd(today());save(e)}};
@@ -1033,49 +1033,13 @@ function copyText(t){const done=()=>toast('Message copied ♡ Paste it into your
  function fallback(){const ta=$('#invtxt');if(ta){ta.focus();ta.select();try{document.execCommand('copy');done()}catch(_){toast('Select the message and copy it')}}}}
 /* ===== INVITATION CARD ===== */
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-async function makeCard(e,g){
- try{await Promise.all(['400 64px "Great Vibes"','italic 600 38px "Fraunces"','700 20px "Quicksand"','600 20px "Quicksand"'].map(f=>document.fonts.load(f)))}catch(_){}
- const [bg,iCal,iClock,iPin,iDress,iNote,fy]=await Promise.all(['inv-bg.webp','ic-cal.png','ic-clock.png','ic-pin.png','ic-dress.png','ic-note.png','inv-poppy.png'].map(n=>loadImg(IMGS(n))));
- const W=900,H=650,S=1.2,CX=W/2+48,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.scale(S,S);
- {const r=H/bg.height,bw=bg.width*r,cut=W*.46,sw=cut/r;x.drawImage(bg,(W-bw)/2,0,bw,H);
-  const side=(sx,dx,fadeL)=>{const o=document.createElement('canvas');o.width=Math.ceil(cut*S);o.height=Math.ceil(H*S);const q=o.getContext('2d');q.scale(S,S);q.drawImage(bg,sx,0,sw,bg.height,0,0,cut,H);
-   q.globalCompositeOperation='destination-in';const gr=q.createLinearGradient(0,0,cut,0);if(fadeL){gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.45,'#000')}else{gr.addColorStop(.55,'#000');gr.addColorStop(1,'rgba(0,0,0,0)')}q.fillStyle=gr;q.fillRect(0,0,cut,H);x.drawImage(o,dx,0,cut,H)};
-  side(0,0,false);side(bg.width-sw,W-cut,true)}
- const PL='#7A264E',ROSE='#C95E84',SOFT='#b27a93',d=pd(e.date);
- const first=g?(g.name.trim().split(/\s+/)[0]||''):'';
- const venue=(e.location||'').trim()||(e.venue||'').trim();
- const items=[[iCal,'Date',d?WD[d.getDay()].slice(0,3)+', '+d.getDate()+' '+MS[d.getMonth()]+' '+d.getFullYear():'To be confirmed'],[iClock,'Time',e.time?niceTime(e.time):'To be confirmed']];
- if(venue)items.push([iPin,'Venue',venue]);if((e.dress||'').trim())items.push([iDress,'Dress code',e.dress.trim()]);
- const note=(e.gnote||'').trim();
- const wrap=(t,f,max)=>{x.font=f;const w=t.split(/\s+/),L=[];let c='';for(const p of w){const n=c?c+' '+p:p;if(x.measureText(n).width>max&&c){L.push(c);c=p}else c=n}if(c)L.push(c);return L};
- const nameF='italic 600 38px "Fraunces"',VAL='700 21px "Quicksand"',LAB='700 11px "Quicksand"';
- const nmT=lsLocked(e)?'A little surprise ♡':e.name;let nmPx=40;x.font=`italic 600 ${nmPx}px "Fraunces"`;while(x.measureText(nmT).width>580&&nmPx>18){nmPx--;x.font=`italic 600 ${nmPx}px "Fraunces"`}const nameFz=x.font;let nameL=[nmT];if(nameL.length>2){x.font=nameF;nameL=[nameL[0],nameL.slice(1).join(' ')]}
- x.font=VAL;const tw=it=>x.measureText(it[2]).width;
- const L=items.filter((_,i)=>i%2===0),R=items.filter((_,i)=>i%2===1);
- const clip=(t,max)=>{if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
- const colW=a=>Math.min(230,Math.max(0,...a.map(tw)))+64;
- const lw=colW(L),rw=R.length?colW(R):0,gap=R.length?40:0,gridW=Math.max(lw+gap+rw,note?Math.min(700,lw+gap+rw):0);
- let nmax=Math.min(470,Math.max(gridW,420))-64,noteL=note?wrap(note,VAL,nmax):[];while(note&&noteL.length>1&&noteL[noteL.length-1].split(' ').length<2&&nmax>200){nmax-=40;noteL=wrap(note,VAL,nmax)}noteL=noteL.slice(0,3);
- const rows=Math.ceil(items.length/2),RH=52,RG=18;
- const hDear=first?70:0,hName=44,hGrid=rows*RH+(rows-1)*RG+(note?RG+Math.max(RH,22+noteL.length*25):0);
- const total=20+hDear+10+hName+14+22+20+hGrid;let y=Math.max(30,(H-30-total)/2);
- x.textAlign='center';x.textBaseline='alphabetic';
- x.fillStyle=ROSE;x.font='700 14px "Quicksand"';if('letterSpacing' in x)x.letterSpacing='4px';x.fillText("✨ YOU'RE INVITED ✨",CX,y+14);if('letterSpacing' in x)x.letterSpacing='0px';y+=20;
- if(first){x.fillStyle='#953563';x.font='400 64px "Great Vibes"';x.fillText('Dear '+first+',',CX,y+58);y+=hDear}
- y+=10;x.fillStyle=PL;x.font=nameFz;x.fillText(nmT,CX,y+34);y+=44;
- y+=14;x.fillStyle='#d77a9c';x.font='600 15px "Quicksand"';x.fillText('♡   ♡   ♡',CX,y+15);y+=22+20;
- const gx=CX-(note?Math.min(560,Math.max(gridW,520)):gridW)/2;
- const cell=(it,cx,cy,maxW,lines)=>{x.save();x.shadowColor='rgba(201,94,132,.2)';x.shadowBlur=10;x.shadowOffsetY=3;x.fillStyle='#fff';x.beginPath();x.arc(cx+26,cy+26,26,0,7);x.fill();x.restore();
-  x.drawImage(it[0],cx+26-15.5,cy+26-15.5,31,31);x.textAlign='left';x.fillStyle=SOFT;x.font=LAB;if('letterSpacing' in x)x.letterSpacing='1.5px';x.fillText(it[1].toUpperCase(),cx+64,cy+16);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.fillStyle=PL;x.font=VAL;(lines||[clip(it[2],maxW)]).forEach((l,i)=>x.fillText(l,cx+64,cy+40+i*25))};
- for(let r=0;r<rows;r++){const cy=y+r*(RH+RG);if(L[r])cell(L[r],gx,cy,lw-64);if(R[r])cell(R[r],gx+lw+gap,cy,rw-64)}
- if(note){x.font=VAL;const nw=Math.max(...noteL.map(l=>x.measureText(l).width));x.font=LAB;const lw2=x.measureText('NOTES').width;cell([iNote,'Notes',''],CX-(64+Math.max(nw,lw2))/2,y+rows*(RH+RG),0,noteL)}
- {const fh=245,fw=fh*fy.width/fy.height,fx=30,fyy=H-fh-62;x.save();x.shadowColor='rgba(201,94,132,.18)';x.shadowBlur=14;x.drawImage(fy,fx,fyy,fw,fh);x.restore()}
- x.textAlign='center';x.fillStyle='#c9a0b3';x.font='700 10px "Quicksand"';if('letterSpacing' in x)x.letterSpacing='1.5px';x.fillText('MADE WITH FAIRYHOST BY PIXIES ✨',W/2,H-16);
- return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+function cardData(e,g){const venue=(e.location||'').trim()||(e.venue||'').trim();return {n:lsLocked(e)?'A little surprise ♡':e.name,f:g?(g.name.trim().split(/\s+/)[0]||''):'',d:e.date||'',t:e.time||'',v:venue,c:(e.dress||'').trim(),o:(e.gnote||'').trim()}}
+const INV_BASE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?new URL('invite.html',location.href).href:'https://fairyhost-app.vercel.app/invite.html';
+const inviteLink=(e,g)=>INV_BASE+'#'+FHCard.enc(cardData(e,g));
+async function makeCard(e,g){const cv=await FHCard.draw(cardData(e,g),IMGS);return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 const lsLocked=e=>typeof isLocked==='function'&&isLocked(e);
 async function cardDlg(){const c0=inviteDlg.cur;if(!c0)return;const e=c0.e,g=c0.g,nm=g?g.name.trim().split(/\s+/)[0]:'';
- $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">💌 Invitation card</h3><p class="sm muted" style="margin:0 0 10px">${g?`For ${esc(g.name)}.`:'For everyone (no name on the card).'} Send it with the message, or on its own.</p>
+ $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">💌 Invitation card</h3><p class="sm muted" style="margin:0 0 10px">${g?`For ${esc(g.name)}.`:'For everyone (no name on the card).'} This is what opens when they tap the link in your message.</p>
  <img class="cardprev" id="cardimg" alt="Invitation card preview"><div class="invact"><button class="btn" data-act="cardshare">Share card</button><button class="btn soft" data-act="cardsave">Save picture</button><button class="btn ghost" data-act="cardback">Back</button></div></div></div>`;
  const cur={e,g,file:null,url:null,mark:c0.mark,save(){const a=document.createElement('a');a.href=cur.url;a.download=cur.file.name;document.body.appendChild(a);a.click();a.remove();cur.mark();toast('Card saved ♡')}};cardDlg.cur=cur;
  try{const blob=await makeCard(e,g);cur.file=new File([blob],`Invitation-${slug(nm||e.name)}.png`,{type:'image/png'});cur.url=URL.createObjectURL(blob);const im=$('#cardimg');if(im)im.src=cur.url}catch(err){toast('Could not make the card, please try again')}}

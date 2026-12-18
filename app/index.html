@@ -92,7 +92,7 @@ main.enter>*{animation:enter .45s ease-out both}main.enter>*:nth-child(2){animat
   <span class="hbtns"><button class="ibtn" data-act="bell" aria-label="Fairy reminders"><svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i class="bdot" id="bdot" hidden></i></button><a class="ibtn" href="#settings" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></a></span>
 </header>
 <div id="bellpop" hidden></div>
-<div id="splash" hidden><img id="splashimg" src="img/m-splash.webp" alt="FairyHost. Plan the magic. Celebrate the moments."><p>Tap to begin ✨</p></div>
+
 
 <style>
 main{max-width:1000px;margin:0 auto;padding:0 max(3vw,14px) 130px}
@@ -550,7 +550,7 @@ input.ock:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='h
 .ith h3{font-family:var(--fb);font-style:normal;font-weight:700;font-size:clamp(19px,.8vw + 13px,24px);display:flex;align-items:center;gap:10px;color:var(--plum)}.ith h3 svg.i{color:var(--rose)}
 .itl{position:relative;padding-left:clamp(10px,1.8vw,26px)}
 .itl::before{content:'';position:absolute;left:calc(clamp(10px,1.8vw,26px) + 5px);top:14px;bottom:14px;border-left:2px dashed color-mix(in srgb,var(--rose) 35%,transparent)}
-.iti{position:relative;display:grid;grid-template-columns:12px auto 128px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.iti{position:relative;display:grid;grid-template-columns:12px 128px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .iti:last-child{border-bottom:0}
 .itdot{width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px var(--card);z-index:1}
 .iti.done .itdot{background:var(--gold)}
@@ -565,7 +565,7 @@ input.ock:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='h
 .itempty{text-align:center;padding:18px 10px;border:1px dashed var(--line);border-radius:20px;background:var(--bg2)}.itempty p{margin:0 0 12px;color:var(--muted)}
 .itadd{margin-top:16px;padding:14px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}.itadd>b{color:var(--plum)}
 .itaddrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:8px}.itaddrow .f{margin:0}.itaddrow .btn{min-height:46px}
-@media(max-width:700px){.iti{grid-template-columns:12px auto minmax(0,1fr) auto;grid-template-areas:"d c t x" "d c b b"}.iti .itdot{grid-area:d}.iti .ck{grid-area:c}.iti .itt{grid-area:t;justify-self:start;width:130px}.iti .itb{grid-area:b}.iti .x{grid-area:x}
+@media(max-width:700px){.iti{grid-template-columns:12px 106px minmax(0,1fr) auto;grid-template-areas:"d t b x";gap:8px}.iti .itdot{grid-area:d}.iti .ck{grid-area:c}.iti .itt{grid-area:t;justify-self:start;width:130px}.iti .itb{grid-area:b}.iti .x{grid-area:x}
  .itaddrow{grid-template-columns:150px minmax(0,1fr)}.itaddrow .f:nth-child(2),.itaddrow .btn{grid-column:1/-1}}
 /* calendar & reminders */
 .calchip{border:0;cursor:pointer;min-height:30px;background:var(--blush);color:var(--plum);font-weight:700}
@@ -574,6 +574,22 @@ input.ock:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='h
 .calopts{display:grid;gap:10px}.calopts .btn{width:100%;justify-content:center;text-decoration:none;min-height:50px}
 .remchips{display:flex;flex-wrap:wrap;gap:6px}.remchips .ovchip{min-height:34px;padding:4px 12px;font-size:13px}
 select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
+
+/* tweaks 18 Dec: sort dropdown, one-line itinerary */
+.sortdd{position:relative;order:0}
+.sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
+.sortdd summary::-webkit-details-marker{display:none}
+.sortdd summary svg.i{width:17px;height:17px;color:var(--rose)}
+.sortdd summary .cv{width:15px;height:15px;transition:transform .2s}
+.sortdd[open] summary .cv{transform:rotate(180deg)}
+.sortmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px;display:grid;gap:4px}
+.sortmenu span{font-size:12px;color:var(--muted,#9a7a88);padding:2px 10px 4px}
+.sortmenu button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:9px 10px;border-radius:12px;font:inherit;font-weight:600;color:var(--plum);cursor:pointer}
+.sortmenu button svg.i{width:18px;height:18px;color:var(--rose)}
+.sortmenu button[aria-pressed="true"]{background:color-mix(in srgb,var(--rose) 14%,transparent)}
+.iti{align-items:start}.iti .itdot{margin-top:14px}.iti .x{margin-top:2px}
+textarea.itn{resize:none;overflow:hidden;line-height:1.35;font-family:inherit;width:100%;display:block;padding-top:7px!important;padding-bottom:7px!important}
+@media(max-width:700px){.iti .itt{width:106px;font-size:14px;padding:4px 6px;min-height:38px}.iti .itn{font-size:15px}.itl{padding-left:4px}.itl::before{left:9px}}
 </style>
 <div id="glitter" aria-hidden="true"></div>
 <div id="garden" aria-hidden="true"><i class="g-tl"></i><i class="g-tr"></i><i class="g-bl"></i><i class="g-br"></i></div>
@@ -1279,7 +1295,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   ${items.length?cats.filter(c=>items.some(t=>t.sec===c.k)).map(c=>`<div class="rvh"><span class="ddn">${esc(c.n)}</span></div><div class="rvg">${items.filter(t=>t.sec===c.k).map(t=>`<div class="entry2 bamt"><span>${esc(t.title)}</span><input type="number" min="0" inputmode="decimal" data-tf="amt" data-id="${esc(e.id)}" data-t="${esc(t.id)}" value="${amt(t)||''}" placeholder="Amount" aria-label="Amount for ${esc(t.title)}"></div>`).join('')}</div>`).join(''):'<div class="empty">No bookings or things to buy in this plan yet.</div>'}`}
  if(ETAB==='itin'){const it=itinSorted(e),a=x=>`data-id="${esc(e.id)}" data-i="${esc(x.id)}"`;
   h+=`<div class="ith"><h3>${ic('clock')}Event itinerary</h3><span class="muted sm">${esc(fdate(e.date))}${e.time?' · starts '+esc(niceTime(e.time)):''}${it.length?` · ${it.length} item${it.length>1?'s':''}`:''}</span></div>
-  ${it.length?`<div class="itl">${it.map(x=>`<div class="iti ${x.done?'done':''}"><span class="itdot" aria-hidden="true"></span><input type="checkbox" class="ck hk" data-act="itdone" ${a(x)} ${x.done?'checked':''} aria-label="Mark ${esc(x.title)} done">${timeSel(`class="itt" data-itf="time" ${a(x)} aria-label="Time"`,x.time,'No time')}<span class="itb"><input class="itn" data-itf="title" ${a(x)} value="${esc(x.title)}" placeholder="What's happening" aria-label="Activity"></span><button class="x" data-act="itdel" ${a(x)} aria-label="Remove ${esc(x.title)}">${ic('x')}</button></div>`).join('')}</div>`
+  ${it.length?`<div class="itl">${it.map(x=>`<div class="iti ${x.done?'done':''}"><span class="itdot" aria-hidden="true"></span>${timeSel(`class="itt" data-itf="time" ${a(x)} aria-label="Time"`,x.time,'No time')}<span class="itb"><textarea class="itn" rows="1" data-itf="title" ${a(x)} placeholder="What's happening" aria-label="Activity">${esc(x.title)}</textarea></span><button class="x" data-act="itdel" ${a(x)} aria-label="Remove ${esc(x.title)}">${ic('x')}</button></div>`).join('')}</div>`
   :`<div class="itempty"><p>No itinerary yet. List what happens and when, from the first guest arriving to the last goodbye ♡</p><button class="btn soft" data-act="itsuggest" data-id="${esc(e.id)}">✨ Suggest one for ${esc(TN[e.type]||'this event')}</button></div>`}
   <div class="itadd"><b>Add to the itinerary</b><div class="itaddrow"><label class="f">Time${timeSel('id="itT"',nextItTime(e),'No time')}</label><label class="f">What's happening<input id="itN" placeholder="e.g. Guests arrive, cake & candles"></label><button class="btn" data-act="itadd" data-id="${esc(e.id)}">${ic('plus')} Add</button></div></div>`}
  if(ETAB==='details'){const f=(k,l,t='text')=>`<label class="f">${l}<input type="${t}" data-ef="${k}" data-id="${esc(e.id)}" value="${esc(e[k])}"></label>`;
@@ -1310,8 +1326,7 @@ function vPlans(){const evs=list().filter(e=>!e.celebrated);if(!['all','pending'
  else{const op=src.filter(t=>t.status!=='done'),dn=src.filter(t=>t.status==='done');
   body=grp('clock','Overdue',op.filter(t=>dd(t.due)<0))+grp('clock','Due Soon',op.filter(t=>dd(t.due)!=null&&dd(t.due)>=0&&dd(t.due)<=14))+grp('other','Later',op.filter(t=>dd(t.due)!=null&&dd(t.due)>14))+grp('list','No due date',op.filter(t=>dd(t.due)==null))+grp('heart','Completed',dn)}
  const lk=evs.filter(e=>e.masked).length;
- return head('To-Do List','',`<button class="ibtn fill" data-act="qadd" aria-label="Add a to-do">${ic('plus')}</button>`)+`<section class="panel ovtodo plh"><div class="ovth" style="border:0;padding-bottom:6px"><h3>${ic('list')}My Plans</h3><div class="ovchips">${tdChips(sp,PF,'pf')}</div></div>
- <div class="filters" style="justify-content:flex-start;margin:4px"><button data-act="pg" data-v="date" aria-pressed="${PG==='date'}">By date</button><button data-act="pg" data-v="event" aria-pressed="${PG==='event'}">By event</button></div></section>
+ return head('To-Do List','',`<button class="ibtn fill" data-act="qadd" aria-label="Add a to-do">${ic('plus')}</button>`)+`<section class="panel ovtodo plh"><div class="ovth" style="border:0;padding-bottom:6px"><h3>${ic('list')}My Plans</h3><details class="sortdd"><summary aria-label="Sort to-dos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>${PG==='event'?'By event':'By date'}<svg class="i cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="sortmenu"><span>Sort my plans</span><button data-act="pg" data-v="date" aria-pressed="${PG==='date'}">${ic('clock')}By date</button><button data-act="pg" data-v="event" aria-pressed="${PG==='event'}">${ic('heart')}By event</button></div></details><div class="ovchips">${tdChips(sp,PF,'pf')}</div></div></section>
  ${body||`<section class="panel">${tdNone(PF,all.length)}</section>`}${lk?`<p class="sm muted" style="text-align:center">${ic('lock')} ${lk} locked surprise${lk>1?'s are':' is'} hidden. Open it and unlock to see its to-dos.</p>`:''}`}
 
 function parseDate(str){str=String(str||'').normalize('NFKC').trim().toLowerCase().replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g,'-').replace(/[\\]/g,'/').replace(/,/g,' ').replace(/\s*([-/.])\s*/g,'$1').replace(/\s+/g,' ');if(!str)return null;let y,mo,d,m;
@@ -1678,7 +1693,7 @@ app.addEventListener('change',ev=>{const t=ev.target,id=t.dataset.id,e=EV[id];
  if(t.dataset.ef){const f=t.dataset.ef;e[f]=t.type==='checkbox'?t.checked:t.value;if(f==='name'&&!e.name)e.name='Untitled celebration';save(e);if(f==='budget'||f==='yearly'||f==='date')render();else toast('Saved ♡')}});
 
 /* ===== boot ===== */
-applyDN();(()=>{let seen=false;try{seen=sessionStorage.getItem('fh-splash')==='1';sessionStorage.setItem('fh-splash','1')}catch(e){}if(seen)return;const sp=$('#splash');{const su=IMGS('m-splash.webp');$('#splashimg').src=su;sp.style.setProperty('--spbg','url("'+su+'")')}sp.hidden=false;const bye=()=>{sp.classList.add('out');setTimeout(()=>sp.hidden=true,500)};sp.addEventListener('click',bye);setTimeout(bye,2600)})();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();applyNames();applyLook();if(view()==='create')newW();if(!window.claude?.use)maybeWelcome();else setTimeout(()=>{if(!col)maybeWelcome()},8000);render();
+applyDN();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();applyNames();applyLook();if(view()==='create')newW();if(!window.claude?.use)maybeWelcome();else setTimeout(()=>{if(!col)maybeWelcome()},8000);render();
 (async()=>{if(!window.claude?.use)return;
  claude.use('sample').then(s=>{sampler=s||null}).catch(()=>{});claude.use('downloads').then(d=>{DL=d||null}).catch(()=>{});claude.use('assets').then(a=>{ASSETS=a||null}).catch(()=>{});claude.use('desktop').then(async d=>{DK=d||null;try{DKstate=(await d?.install?.state?.())||''}catch(e){DKstate=''}if(view()==='settings')softRender()}).catch(()=>{});
  try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
@@ -1689,6 +1704,14 @@ applyDN();(()=>{let seen=false;try{seen=sessionStorage.getItem('fh-splash')==='1
    if(!mig){Object.values(EV).forEach(e=>{if(!remote[e.id]){remote[e.id]=e;put(e.id,e)}});if(!rp){rp=PR;put('_profile',PR)}try{localStorage.setItem('fh-migrated','1')}catch(e){}}}
   EV=remote;if(rp)PR={earned:{},unlocked:['poppy'],fairy:'poppy',garden:'fairy',cats:[],...rp};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();lsSet('fh-events',EV);lsSet('fh-profile',PR);applyNames();applyLook();softRender();maybeWelcome()},()=>{col=null})}catch(e){col=null}})();
 }
+
+/* auto-grow itinerary text, close sort menu on outside tap */
+(()=>{const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+document.addEventListener('input',ev=>{if(ev.target.matches&&ev.target.matches('textarea.itn'))fit(ev.target)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('textarea.itn')){ev.preventDefault();ev.target.blur()}});
+document.addEventListener('click',ev=>{document.querySelectorAll('details.sortdd[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false})});
+const go=()=>document.querySelectorAll('textarea.itn').forEach(fit);
+new MutationObserver(()=>requestAnimationFrame(go)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',go)})();
 </script>
 </body>
 </html>

@@ -581,6 +581,15 @@ select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
 .congr .congrf{display:block;width:150px;margin:0 auto 4px}.congr .congrf img{width:100%}
 .congr h3{font-size:30px;margin:4px 0 0}.congr .congrs{font-family:var(--fs,'Great Vibes'),cursive;font-size:40px;color:var(--rose);margin:0 0 8px;line-height:1.1}
 .memdel{color:var(--late)!important}
+
+.memact{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 10px}
+.memlinks{display:flex;gap:4px;flex-wrap:wrap}
+.mlink{border:0;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--rose);padding:6px 8px;border-radius:999px}
+.mlink:hover{background:var(--bg2)}.mlink.del{color:var(--late)}
+.memrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.memrow .f{margin:0}.memrow textarea{min-height:110px}
+.memrow .photos{margin:0;grid-template-columns:repeat(auto-fill,110px);max-width:min(50vw,360px);justify-content:end}
+@media(max-width:600px){.memlinks{flex-wrap:nowrap;gap:0;margin-left:-6px}.mlink{font-size:13px;padding:5px 6px;white-space:nowrap}.memrow .photos{grid-template-columns:repeat(auto-fill,92px);max-width:46vw}.memrow textarea{min-height:92px}}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -1403,9 +1412,9 @@ function openPhoto(id,pid){const e=EV[id],p=(e?.photos||[]).find(x=>x.id===pid);
 /* ===== MEMORIES ===== */
 function memItem(e){const s=stats(e);if(e.masked)return `<div class="dd" style="padding:4px 10px">${evRow(e)}</div>`;const dk='mem:'+e.id,np=(e.photos||[]).length;
  return `<details class="dd" data-dk="${esc(dk)}" ${OPEN[dk]?'open':''}><summary>${np?`<img class="thumb sm" data-pid="${esc(e.photos[0].id)}" ${e.photos[0].aid?`src="/_blob/${esc(e.photos[0].aid)}"`:''} alt="">`:thumb(e,'sm')}<span class="grow"><span class="ddn" style="display:block">${esc(e.name)}</span><span class="sm muted">${esc(fdate(e.date))}${np?` · ${np} photo${np>1?'s':''}`:''}${e.memory?' · ♡ notes':''}${e.celebrated?' · accomplished':''}</span></span><button class="memstar ${e.fav?'on':''}" data-act="fav" data-id="${esc(e.id)}" aria-pressed="${!!e.fav}" aria-label="${e.fav?'Remove from':'Add to'} favorites" title="${e.fav?'Remove from':'Add to'} favorites">${e.fav?'★':'☆'}</button><span class="chev">${ic('fwd')}</span></summary>
- <div style="padding:4px 16px 16px"><p class="sm muted" style="margin:0 0 8px">${s.done}/${s.n} tasks · ${money(s.act)} spent · <button class="vlink" style="display:inline;width:auto;margin:0" data-act="open" data-id="${esc(e.id)}">Open event ›</button></p>
- <div class="nav" style="margin:0 0 10px;justify-content:flex-start">${e.celebrated?'':`<button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Accomplished (+5)</button>`}${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan again next year</button>`:''}<button class="btn soft" data-act="copyev" data-id="${esc(e.id)}">⧉ Copy event</button>${e.celebrated?`<button class="btn ghost" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo accomplished</button>`:''}<button class="btn ghost memdel" data-act="edel" data-id="${esc(e.id)}">${ic('x')} Delete</button></div>
- <label class="f">What made it magical?<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="Favourite moments, who came, what to repeat next time…">${esc(e.memory)}</textarea></label>${photosBlock(e)}</div></details>`}
+ <div style="padding:4px 16px 16px"><div class="memact"><span class="sm muted">${s.done}/${s.n} tasks · ${money(s.act)} spent</span><span class="memlinks"><button class="mlink" data-act="open" data-id="${esc(e.id)}">Open event ›</button><button class="mlink" data-act="copyev" data-id="${esc(e.id)}">⧉ Copy</button>${e.celebrated?`<button class="mlink" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo</button>`:''}<button class="mlink del" data-act="edel" data-id="${esc(e.id)}">✕ Delete</button></span></div>
+ ${!e.celebrated||e.yearly?`<div class="nav" style="margin:2px 0 10px;justify-content:flex-start">${e.celebrated?'':`<button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Accomplished (+5)</button>`}${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan again next year</button>`:''}</div>`:''}
+ <div class="memrow"><label class="f">What made it magical?<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="Favourite moments, who came, what to repeat next time…">${esc(e.memory)}</textarea></label>${photosBlock(e)}</div></div></details>`}
 function vMem(){const p=past(),fav=p.filter(e=>!e.masked&&e.fav);
  const grp=(k,icon,title,arr,none)=>{const on=MORE.has(k);return `<section class="pgrp memgrp ${on?'on':''}"><button class="pgh" data-act="more" data-g="${k}" aria-expanded="${on}">${icon}<span class="pgt">${title}</span><span class="pgn">${arr.length}</span><span class="pgb">${on?'Collapse':'Show all'}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>${on?`<div class="pgbody"><div class="ddlist">${arr.map(memItem).join('')||`<p class="ovnone">${none}</p>`}</div></div>`:''}</section>`};
  if(!p.length)return head('Memories','')+'<section class="panel empty">Past celebrations will rest here, with your notes and photos.</section>';

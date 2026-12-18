@@ -618,6 +618,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .lockdd summary h4{margin:0;white-space:nowrap;display:flex;align-items:center;gap:8px}.lockdd summary h4 svg.i{width:18px;height:18px;color:var(--rose)}
 .lockdd summary .cv{margin-left:auto;width:18px;height:18px;transition:transform .2s}.lockdd[open] summary .cv{transform:rotate(180deg)}
 .lockdd[open] summary{margin-bottom:10px}
+.ith .itshare{margin-left:auto;min-height:38px;padding:6px 16px;font-size:14px}.ith .itshare svg.i{width:16px;height:16px}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -863,7 +864,7 @@ other:'M12 3c.6 4 2 6 6 6.5-4 .5-5.4 2.5-6 6.5-.6-4-2-6-6-6.5 4-.5 5.4-2.5 6-6.5
 list:'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2 2.3-2.2M4 18l1.2 1.2 2.3-2.2',purse:'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 8V6a4 4 0 0 1 8 0v2M15 14h2',
 heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',auto:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18'};
 const IMGS=n=>'img/'+n;
-Object.assign(P,{dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
+Object.assign(P,{share:'M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.other}"/></svg>`;
 
 /* fairies: id, name, title, loves, hue, sat, accent lightness */
@@ -1053,6 +1054,14 @@ const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 function niceTime(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`}
 function inviteText(e,g){const first=g?(g.name.trim().split(/\s+/)[0]||'there'):'[Name]',nm=lsLocked(e)?'a little surprise ♡':e.name;
  return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${nm}! 🎉\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨\n\n💌 Your invitation: ${inviteLink(e,g)}`}
+function itinText(e){const d=pd(e.date),venue=(e.location||'').trim()||(e.venue||'').trim(),it=itinSorted(e);
+ const L=[`✨ ${e.name} ✨`,`🗓️ Itinerary${d?' · '+WD[d.getDay()]+', '+fdate(e.date):''}`];if(venue)L.push(`📍 ${venue}`);if((e.dress||'').trim())L.push(`👗 ${e.dress.trim()}`);L.push('');
+ it.forEach(x=>L.push(`${x.time?'⏰ '+niceTime(x.time):'•'}  ${x.title||''}`));L.push('','See you there! 💕');return L.join('\n')}
+function itinShareDlg(id){const e=EV[id];if(!e)return;const txt=itinText(e),u=encodeURIComponent(txt);
+ $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">🗓️ Share itinerary</h3><p class="sm muted" style="margin:0 0 12px">Send the plan for ${esc(e.name)} to your guests or helpers. Change anything you like first.</p>
+ <label class="f">Message<textarea id="ittxt" rows="12">${esc(txt)}</textarea></label>
+ <div class="invact"><button class="btn" data-act="itcopy">Copy</button><a class="btn soft" id="itwa" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="btn soft" data-act="itnshare">Share…</button>':''}<button class="btn ghost" data-act="dlg-no">Close</button></div></div></div>`;
+ const ta=$('#ittxt');ta.addEventListener('input',()=>{$('#itwa').href='https://wa.me/?text='+encodeURIComponent(ta.value)})}
 function inviteDlg(eid,gid){const e=EV[eid];if(!e)return;const gs=e.guests||[];let g=gs.find(x=>x.id===gid)||(gid===''?null:gs[0])||null;
  const draw=()=>{const txt=inviteText(e,g),u=encodeURIComponent(txt);
   $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">✉ RSVP invitation</h3><p class="sm muted" style="margin:0 0 12px">For ${esc(e.name)}. Pick a guest, adjust anything you like, then send it your way.</p>
@@ -1351,7 +1360,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   <h3 style="font-size:23px;margin:22px 0 4px">Costs by item</h3><p class="sm muted" style="margin:0 0 6px">Only bookings and things to buy are listed. Need a cost on another to-do? Set its type to Booking or To buy.</p>
   ${items.length?cats.filter(c=>items.some(t=>t.sec===c.k)).map(c=>`<div class="rvh"><span class="ddn">${esc(c.n)}</span></div><div class="rvg">${items.filter(t=>t.sec===c.k).map(t=>`<div class="entry2 bamt"><span>${esc(t.title)}</span><input type="number" min="0" inputmode="decimal" data-tf="amt" data-id="${esc(e.id)}" data-t="${esc(t.id)}" value="${amt(t)||''}" placeholder="Amount" aria-label="Amount for ${esc(t.title)}"></div>`).join('')}</div>`).join(''):'<div class="empty">No bookings or things to buy in this plan yet.</div>'}`}
  if(ETAB==='itin'){const it=itinSorted(e),a=x=>`data-id="${esc(e.id)}" data-i="${esc(x.id)}"`;
-  h+=`<div class="ith"><h3>${ic('clock')}Event itinerary</h3><span class="muted sm">${esc(fdate(e.date))}${e.time?' · starts '+esc(niceTime(e.time)):''}${it.length?` · ${it.length} item${it.length>1?'s':''}`:''}</span></div>
+  h+=`<div class="ith"><h3>${ic('clock')}Event itinerary</h3><span class="muted sm">${esc(fdate(e.date))}${e.time?' · starts '+esc(niceTime(e.time)):''}${it.length?` · ${it.length} item${it.length>1?'s':''}`:''}</span>${it.length?`<button class="btn soft itshare" data-act="itshare" data-id="${esc(e.id)}">${ic('share')} Share</button>`:''}</div>
   ${it.length?`<div class="itl">${it.map(x=>`<div class="iti ${x.done?'done':''}"><span class="itdot" aria-hidden="true"></span>${timeSel(`class="itt" data-itf="time" ${a(x)} aria-label="Time"`,x.time,'No time')}<span class="itb"><textarea class="itn" rows="1" data-itf="title" ${a(x)} placeholder="What's happening" aria-label="Activity">${esc(x.title)}</textarea></span><button class="x" data-act="itdel" ${a(x)} aria-label="Remove ${esc(x.title)}">${ic('x')}</button></div>`).join('')}</div>`
   :`<div class="itempty"><p>No itinerary yet. List what happens and when, from the first guest arriving to the last goodbye ♡</p><button class="btn soft" data-act="itsuggest" data-id="${esc(e.id)}">✨ Suggest one for ${esc(TN[e.type]||'this event')}</button></div>`}
   <div class="itadd"><b>Add to the itinerary</b><div class="itaddrow"><label class="f">Time${timeSel('id="itT"',nextItTime(e),'No time')}</label><label class="f">What's happening<input id="itN" placeholder="e.g. Guests arrive, cake & candles"></label><button class="btn" data-act="itadd" data-id="${esc(e.id)}">${ic('plus')} Add</button></div></div>`}
@@ -1648,6 +1657,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='invite')return inviteDlg(id,b.dataset.g);
  if(a==='dsave'){const ae=document.activeElement;if(ae&&ae.blur)ae.blur();ETAB='overview';render();scrollTo({top:0,behavior:'smooth'});if(!b.dataset.cancel)toast('Details saved ♡');return}
  if(a==='invcard')return cardDlg();
+ if(a==='itshare')return itinShareDlg(id);
+ if(a==='itcopy'){const t=$('#ittxt').value,done=()=>toast('Itinerary copied ♡ Paste it into your chat');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{$('#ittxt').select();try{document.execCommand('copy');done()}catch(_){}});else{$('#ittxt').select();try{document.execCommand('copy');done()}catch(_){}}return}
+ if(a==='itnshare'){navigator.share({text:$('#ittxt').value}).catch(()=>{});return}
  if(a==='cardshare'){const c=cardDlg.cur;if(!c||!c.file)return toast('Card is still being made, one second ✨');const d={files:[c.file],title:'Invitation: '+c.e.name};
   if(navigator.canShare&&navigator.canShare(d)){navigator.share(d).then(()=>{c.mark();toast('Invitation card shared ♡')},()=>{})}else{c.save()}return}
  if(a==='cardsave'){const c=cardDlg.cur;if(c&&c.file)c.save();return}

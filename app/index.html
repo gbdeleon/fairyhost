@@ -575,6 +575,11 @@ input.ock:checked{background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='h
 .remchips{display:flex;flex-wrap:wrap;gap:6px}.remchips .ovchip{min-height:34px;padding:4px 12px;font-size:13px}
 select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
 
+
+/* invitation card + details editor */
+.dethd{justify-content:space-between;align-items:center}
+.dethd .btn{min-height:40px;padding:6px 20px;font-size:15px}
+.cardprev{width:100%;aspect-ratio:90/65;border-radius:18px;box-shadow:0 10px 30px rgba(176,72,116,.22);display:block;background:var(--bg2);object-fit:cover;margin:6px 0 4px}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -657,8 +662,8 @@ details.more{margin-top:16px}details.more summary{cursor:pointer;font-weight:800
 .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 130px 40px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .entry input,.entry select{min-height:42px}
 .sum{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;font-weight:700;margin:12px 0}
-.gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.gl .chip button{border:0;background:none;cursor:pointer;color:inherit;padding:0 0 0 4px;font-size:16px;line-height:1}
+.glist{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.glist .chip button{border:0;background:none;cursor:pointer;color:inherit;padding:0 0 0 4px;font-size:16px;line-height:1}
 .rv{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--line)}
 .rvh{display:flex;align-items:center;gap:8px;margin-top:16px;padding:8px 6px 8px 14px;border-radius:16px;background:var(--blush)}.rvh .ddn{font-size:16px}
 .rvh .x[aria-pressed=true]{background:var(--card);color:var(--rose)}
@@ -1009,14 +1014,14 @@ const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 function niceTime(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`}
 function inviteText(e,g){const first=g?(g.name.trim().split(/\s+/)[0]||'there'):'[Name]',d=pd(e.date);
  const venue=(e.location||'').trim()||(e.venue||'').trim()||'To be confirmed';
- return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${e.name}! 🎉\n📅 Date: ${d?WD[d.getDay()]+', '+fdate(e.date):'To be confirmed'}\n⏰ Time: ${e.time?niceTime(e.time):'To be confirmed'}\n📍 Venue: ${venue}\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨`}
+ return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${e.name}! 🎉\n📅 Date: ${d?WD[d.getDay()]+', '+fdate(e.date):'To be confirmed'}\n⏰ Time: ${e.time?niceTime(e.time):'To be confirmed'}\n📍 Venue: ${venue}${(e.dress||'').trim()?`\n👗 Dress code: ${e.dress.trim()}`:''}${(e.gnote||'').trim()?`\n❗ Note: ${e.gnote.trim()}`:''}\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨`}
 function inviteDlg(eid,gid){const e=EV[eid];if(!e)return;const gs=e.guests||[];let g=gs.find(x=>x.id===gid)||(gid===''?null:gs[0])||null;
  const draw=()=>{const txt=inviteText(e,g),u=encodeURIComponent(txt);
   $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">✉ RSVP invitation</h3><p class="sm muted" style="margin:0 0 12px">For ${esc(e.name)}. Pick a guest, adjust anything you like, then send it your way.</p>
   ${gs.length?`<label class="f">Guest<select id="invg">${gs.map(x=>`<option value="${esc(x.id)}" ${g&&g.id===x.id?'selected':''}>${esc(x.name)}${x.sent?' ✉':''}</option>`).join('')}<option value="" ${g?'':'selected'}>Everyone (I'll add the name)</option></select></label>`:`<p class="sm muted">Add guests on this tab and their first names will fill in for you. For now the message says [Name].</p>`}
   <label class="f">Message<textarea id="invtxt" rows="10">${esc(txt)}</textarea></label>
   ${(!e.time||![e.venue,e.location].some(x=>(x||'').trim()))?`<p class="sm invwarn">Tip: add the ${[!e.time&&'time',![e.venue,e.location].some(x=>(x||'').trim())&&'venue'].filter(Boolean).join(' and ')} on the Details tab and it will fill in here.</p>`:''}
-  <div class="invact"><button class="btn" data-act="invcopy">Copy message</button><a class="btn soft" id="invwa" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="btn soft" data-act="invshare">Share…</button>':''}<button class="btn ghost" data-act="dlg-no">Close</button></div></div></div>`;
+  <div class="invact"><button class="btn" data-act="invcard">💌 Invitation card</button><button class="btn soft" data-act="invcopy">Copy message</button><a class="btn soft" id="invwa" href="https://wa.me/?text=${u}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="btn soft" data-act="invshare">Share…</button>':''}<button class="btn ghost" data-act="dlg-no">Close</button></div></div></div>`;
   const ta=$('#invtxt'),fix=()=>{const v=encodeURIComponent(ta.value);$('#invwa').href='https://wa.me/?text='+v};ta.addEventListener('input',fix);
   const sel=$('#invg');if(sel)sel.addEventListener('change',()=>{g=gs.find(x=>x.id===sel.value)||null;draw()});
   const mark=()=>{if(g&&!g.sent){g.sent=ymd(today());save(e)}};
@@ -1026,6 +1031,55 @@ function inviteDlg(eid,gid){const e=EV[eid];if(!e)return;const gs=e.guests||[];l
 function copyText(t){const done=()=>toast('Message copied ♡ Paste it into your chat');
  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(done,()=>fallback());fallback();
  function fallback(){const ta=$('#invtxt');if(ta){ta.focus();ta.select();try{document.execCommand('copy');done()}catch(_){toast('Select the message and copy it')}}}}
+/* ===== INVITATION CARD ===== */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function makeCard(e,g){
+ try{await Promise.all(['400 64px "Great Vibes"','italic 600 38px "Fraunces"','700 20px "Quicksand"','600 20px "Quicksand"'].map(f=>document.fonts.load(f)))}catch(_){}
+ const [bg,iCal,iClock,iPin,iDress,iNote,fy]=await Promise.all(['inv-bg.webp','ic-cal.png','ic-clock.png','ic-pin.png','ic-dress.png','ic-note.png','inv-poppy.png'].map(n=>loadImg(IMGS(n))));
+ const W=900,H=650,S=1.2,CX=W/2+48,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.scale(S,S);
+ {const r=H/bg.height,bw=bg.width*r,cut=W*.46,sw=cut/r;x.drawImage(bg,(W-bw)/2,0,bw,H);
+  const side=(sx,dx,fadeL)=>{const o=document.createElement('canvas');o.width=Math.ceil(cut*S);o.height=Math.ceil(H*S);const q=o.getContext('2d');q.scale(S,S);q.drawImage(bg,sx,0,sw,bg.height,0,0,cut,H);
+   q.globalCompositeOperation='destination-in';const gr=q.createLinearGradient(0,0,cut,0);if(fadeL){gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.45,'#000')}else{gr.addColorStop(.55,'#000');gr.addColorStop(1,'rgba(0,0,0,0)')}q.fillStyle=gr;q.fillRect(0,0,cut,H);x.drawImage(o,dx,0,cut,H)};
+  side(0,0,false);side(bg.width-sw,W-cut,true)}
+ const PL='#7A264E',ROSE='#C95E84',SOFT='#b27a93',d=pd(e.date);
+ const first=g?(g.name.trim().split(/\s+/)[0]||''):'';
+ const venue=(e.location||'').trim()||(e.venue||'').trim();
+ const items=[[iCal,'Date',d?WD[d.getDay()].slice(0,3)+', '+d.getDate()+' '+MS[d.getMonth()]+' '+d.getFullYear():'To be confirmed'],[iClock,'Time',e.time?niceTime(e.time):'To be confirmed']];
+ if(venue)items.push([iPin,'Venue',venue]);if((e.dress||'').trim())items.push([iDress,'Dress code',e.dress.trim()]);
+ const note=(e.gnote||'').trim();
+ const wrap=(t,f,max)=>{x.font=f;const w=t.split(/\s+/),L=[];let c='';for(const p of w){const n=c?c+' '+p:p;if(x.measureText(n).width>max&&c){L.push(c);c=p}else c=n}if(c)L.push(c);return L};
+ const nameF='italic 600 38px "Fraunces"',VAL='700 21px "Quicksand"',LAB='700 11px "Quicksand"';
+ const nmT=lsLocked(e)?'A little surprise ♡':e.name;let nmPx=40;x.font=`italic 600 ${nmPx}px "Fraunces"`;while(x.measureText(nmT).width>580&&nmPx>18){nmPx--;x.font=`italic 600 ${nmPx}px "Fraunces"`}const nameFz=x.font;let nameL=[nmT];if(nameL.length>2){x.font=nameF;nameL=[nameL[0],nameL.slice(1).join(' ')]}
+ x.font=VAL;const tw=it=>x.measureText(it[2]).width;
+ const L=items.filter((_,i)=>i%2===0),R=items.filter((_,i)=>i%2===1);
+ const clip=(t,max)=>{if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
+ const colW=a=>Math.min(230,Math.max(0,...a.map(tw)))+64;
+ const lw=colW(L),rw=R.length?colW(R):0,gap=R.length?40:0,gridW=Math.max(lw+gap+rw,note?Math.min(700,lw+gap+rw):0);
+ let nmax=Math.min(470,Math.max(gridW,420))-64,noteL=note?wrap(note,VAL,nmax):[];while(note&&noteL.length>1&&noteL[noteL.length-1].split(' ').length<2&&nmax>200){nmax-=40;noteL=wrap(note,VAL,nmax)}noteL=noteL.slice(0,3);
+ const rows=Math.ceil(items.length/2),RH=52,RG=18;
+ const hDear=first?70:0,hName=44,hGrid=rows*RH+(rows-1)*RG+(note?RG+Math.max(RH,22+noteL.length*25):0);
+ const total=20+hDear+10+hName+14+22+20+hGrid;let y=Math.max(30,(H-30-total)/2);
+ x.textAlign='center';x.textBaseline='alphabetic';
+ x.fillStyle=ROSE;x.font='700 14px "Quicksand"';if('letterSpacing' in x)x.letterSpacing='4px';x.fillText("✨ YOU'RE INVITED ✨",CX,y+14);if('letterSpacing' in x)x.letterSpacing='0px';y+=20;
+ if(first){x.fillStyle='#953563';x.font='400 64px "Great Vibes"';x.fillText('Dear '+first+',',CX,y+58);y+=hDear}
+ y+=10;x.fillStyle=PL;x.font=nameFz;x.fillText(nmT,CX,y+34);y+=44;
+ y+=14;x.fillStyle='#d77a9c';x.font='600 15px "Quicksand"';x.fillText('♡   ♡   ♡',CX,y+15);y+=22+20;
+ const gx=CX-(note?Math.min(560,Math.max(gridW,520)):gridW)/2;
+ const cell=(it,cx,cy,maxW,lines)=>{x.save();x.shadowColor='rgba(201,94,132,.2)';x.shadowBlur=10;x.shadowOffsetY=3;x.fillStyle='#fff';x.beginPath();x.arc(cx+26,cy+26,26,0,7);x.fill();x.restore();
+  x.drawImage(it[0],cx+26-15.5,cy+26-15.5,31,31);x.textAlign='left';x.fillStyle=SOFT;x.font=LAB;if('letterSpacing' in x)x.letterSpacing='1.5px';x.fillText(it[1].toUpperCase(),cx+64,cy+16);if('letterSpacing' in x)x.letterSpacing='0px';
+  x.fillStyle=PL;x.font=VAL;(lines||[clip(it[2],maxW)]).forEach((l,i)=>x.fillText(l,cx+64,cy+40+i*25))};
+ for(let r=0;r<rows;r++){const cy=y+r*(RH+RG);if(L[r])cell(L[r],gx,cy,lw-64);if(R[r])cell(R[r],gx+lw+gap,cy,rw-64)}
+ if(note){x.font=VAL;const nw=Math.max(...noteL.map(l=>x.measureText(l).width));x.font=LAB;const lw2=x.measureText('NOTES').width;cell([iNote,'Notes',''],CX-(64+Math.max(nw,lw2))/2,y+rows*(RH+RG),0,noteL)}
+ {const fh=245,fw=fh*fy.width/fy.height,fx=30,fyy=H-fh-62;x.save();x.shadowColor='rgba(201,94,132,.18)';x.shadowBlur=14;x.drawImage(fy,fx,fyy,fw,fh);x.restore()}
+ x.textAlign='center';x.fillStyle='#c9a0b3';x.font='700 10px "Quicksand"';if('letterSpacing' in x)x.letterSpacing='1.5px';x.fillText('MADE WITH FAIRYHOST BY PIXIES ✨',W/2,H-16);
+ return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+const lsLocked=e=>typeof isLocked==='function'&&isLocked(e);
+async function cardDlg(){const c0=inviteDlg.cur;if(!c0)return;const e=c0.e,g=c0.g,nm=g?g.name.trim().split(/\s+/)[0]:'';
+ $('#dlg').innerHTML=`<div class="dlg"><div class="invdlg"><h3 style="font-size:28px;margin:0 0 4px">💌 Invitation card</h3><p class="sm muted" style="margin:0 0 10px">${g?`For ${esc(g.name)}.`:'For everyone (no name on the card).'} Send it with the message, or on its own.</p>
+ <img class="cardprev" id="cardimg" alt="Invitation card preview"><div class="invact"><button class="btn" data-act="cardshare">Share card</button><button class="btn soft" data-act="cardsave">Save picture</button><button class="btn ghost" data-act="cardback">Back</button></div></div></div>`;
+ const cur={e,g,file:null,url:null,mark:c0.mark,save(){const a=document.createElement('a');a.href=cur.url;a.download=cur.file.name;document.body.appendChild(a);a.click();a.remove();cur.mark();toast('Card saved ♡')}};cardDlg.cur=cur;
+ try{const blob=await makeCard(e,g);cur.file=new File([blob],`Invitation-${slug(nm||e.name)}.png`,{type:'image/png'});cur.url=URL.createObjectURL(blob);const im=$('#cardimg');if(im)im.src=cur.url}catch(err){toast('Could not make the card, please try again')}}
+
 /* ===== CALENDAR & REMINDERS ===== */
 const REMS=[['1w','1 week before'],['3d','3 days before'],['1d','1 day before'],['2h','2 hours before'],['30m','30 minutes before']];
 const remSet=()=>PR.rem||['1d','2h'];
@@ -1122,7 +1176,7 @@ function vHome(){
  if(!e.masked){const ts=[...(e.tasks||[])].sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   const sp=tdSplit(ts),sel=sp[HF]||ts,MAX=8;
   h+=`<section class="panel ovtodo"><div class="ovth"><h3>${ic('list')}To-Do List</h3><div class="ovchips">${tdChips(sp,HF,'hf')}</div></div>
-  <div class="ovrows">${sel.slice(0,MAX).map(t=>tdRow(e,t)).join('')||tdNone(HF,ts.length)}</div>
+  <div class="ovrows">${sel.slice(0,MAX).map(t=>tdRow(e,t,'open',false,true)).join('')||tdNone(HF,ts.length)}</div>
   ${sel.length>MAX?`<button class="ovlink ovmore" data-act="opentodo" data-id="${esc(e.id)}">See all ${sel.length} to-dos ${ARW}</button>`:''}</section>`}
  return h+homeExtras()+ctaHTML(e)}
 function homeExtras(){const f=fairy(),tot=starTotal();
@@ -1182,7 +1236,7 @@ function vCreate(){if(!W)newW();if(W.step===4)W.step=5;if(W.step===5&&!W.plan)W.
  if(s===2)h+=`<h3>Who's invited?</h3><p class="sub">${W.type==='date'?'A date day for two? You can skip this step.':'Add your guests now or later; RSVPs are tracked in your event.'}</p><div class="form">
   <label class="f">Expected number of guests<input type="number" min="0" inputmode="numeric" data-w="guestsExpected" value="${esc(W.guestsExpected)}"></label>
   <label class="f">Add a guest<span class="add" style="margin:0"><input id="gname" placeholder="Name"><button class="btn soft" data-act="wguest">Add</button></span></label></div>
-  <div class="gl">${W.guests.length?W.guests.map((g,i)=>`<span class="chip">${esc(g.name)}<button data-act="wgdel" data-i="${i}" aria-label="Remove ${esc(g.name)}">×</button></span>`).join(''):'<span class="muted sm">No guests added yet.</span>'}</div>`+nav();
+  <div class="glist">${W.guests.length?W.guests.map((g,i)=>`<span class="chip">${esc(g.name)}<button data-act="wgdel" data-i="${i}" aria-label="Remove ${esc(g.name)}">×</button></span>`).join(''):'<span class="muted sm">No guests added yet.</span>'}</div>`+nav();
  if(s===3){buildPicks();const sug=[],more=[];W.hidden=W.hidden||[];allSecs(W.cats).filter(sec=>!W.hidden.includes(sec.k)).forEach(sec=>(sec.custom||W.picks[sec.k].some(p=>p.on)?sug:more).push(sec));const gone=SECS.filter(x=>W.hidden.includes(x.k));
   const box=sec=>{const ps=W.picks[sec.k]||[],on=ps.filter(p=>p.on).length,dk='need:'+sec.k;return `<details class="dd" data-dk="${esc(dk)}" ${OPEN[dk]?'open':''}><summary><span class="ddn">${esc(sec.n)}</span><span class="cnt ${on?'on':''}">${on} of ${ps.length} selected</span><button class="x" data-act="${sec.custom?'wcatdel':'wsechide'}" data-s="${esc(sec.k)}" aria-label="Delete category ${esc(sec.n)}" title="Delete this category"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg></button><span class="chev">${ic('fwd')}</span></summary>
    <div class="ddbody">${ps.map((p,i)=>`<label class="ddi"><input type="checkbox" class="ck" data-wpk="${esc(sec.k)}|${i}" ${p.on?'checked':''}><span>${esc(p.t)}</span></label>`).join('')||'<span class="muted sm">Add the first item for this category below.</span>'}
@@ -1258,11 +1312,11 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
  <div class="evbox"><span class="evk">${esc(TN[e.type]||'Celebration')}${e.yearly?' · Yearly':''}${e.lock?' · Locked surprise':e.surprise?' · Surprise':''}</span><div class="evtrow"><img class="evic" src="${EART(e.type)}" alt=""><h1 class="evt">${esc(e.name)}</h1></div>
  <div class="bmeta"><span>${ic('cal')} ${esc(fdate(e.date))}</span>${e.time?`<span>${ic('clock')} ${esc(e.time)}</span>`:''}${e.location?`<span>${ic('pin')} ${esc(e.location)}</span>`:''}</div></div>
  <div class="bubble">${bub}<i>♡</i></div></div>
- <section class="panel" style="padding-top:10px"><div class="tabs" role="tablist" style="margin-top:0">${[['overview','Overview'],['todo','To-Do'],['itin','Itinerary'],['bookings','Bookings'],['budget','Budget'],['guests','Guests'],['details','Details']].map(([k,l])=>`<button role="tab" aria-selected="${ETAB===k}" data-act="etab" data-v="${k}">${l}</button>`).join('')}</div>`;
+ <section class="panel" style="padding-top:10px"><div class="tabs" role="tablist" style="margin-top:0">${[['overview','Overview'],['todo','To-Do'],['itin','Itinerary'],['bookings','Bookings'],['budget','Budget'],['guests','Guests']].map(([k,l])=>`<button role="tab" aria-selected="${ETAB===k}" data-act="etab" data-v="${k}">${l}</button>`).join('')}</div>`;
  if(ETAB==='overview'){const ts=[...e.tasks].sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   h+=`<div class="meta" style="margin:8px 0 12px">${e.date?`<span class="chip">${ic('cal')} ${esc(fdate(e.date))}</span>`:''}${e.time?`<span class="chip">${ic('clock')} ${esc(niceTime(e.time))}</span>`:''}${e.location?`<span class="chip">${ic('pin')} ${esc(e.location)}</span>`:''}${e.theme?`<span class="chip">Theme: ${esc(e.theme)}</span>`:''}${e.dress?`<span class="chip">Dress: ${esc(e.dress)}</span>`:''}${e.yearly?'<span class="chip gold">Yearly</span>':''}${e.date?`<button class="chip calchip" data-act="cal" data-id="${esc(e.id)}">📅 Add to calendar</button>`:''}${e.lock?`<span class="chip">${ic('lock')} Locked surprise</span><button class="chip" style="border:0;cursor:pointer;min-height:30px" data-act="relock" data-id="${esc(e.id)}">Lock it now</button>`:e.surprise?'<span class="chip">Surprise</span>':''}</div>
   ${(()=>{const sp=tdSplit(ts),sel=sp[EF]||ts;return `<div class="ovth evth"><h3>${ic('list')}Event Checklist<span class="evpct">${s.done} of ${s.n}</span></h3><div class="ovchips">${tdChips(sp,EF,'ef')}</div></div><div class="bar2" style="margin:12px 4px 4px"><i style="width:${s.pct}%"></i></div>
-  <div class="ovrows">${sel.slice(0,10).map(t=>tdRow(e,t,'etab')).join('')||tdNone(EF,ts.length)}</div>${sel.length>10?`<button class="ovlink ovmore" data-act="etab" data-v="todo">See all ${sel.length} to-dos ${ARW}</button>`:''}`})()}
+  <div class="ovrows">${sel.slice(0,10).map(t=>tdRow(e,t,'etab',false,true)).join('')||tdNone(EF,ts.length)}</div>${sel.length>10?`<button class="ovlink ovmore" data-act="etab" data-v="todo">See all ${sel.length} to-dos ${ARW}</button>`:''}`})()}
   <div class="rvtot"><span>Total amount</span><b>${money(e.budget)}</b></div>
   <div class="nav"><button class="btn ghost" data-act="etab" data-v="todo">View Full Plan</button><button class="btn" data-act="addtask">Add Task ${ic('plus')}</button></div>
   ${e.celebrated?`<div class="done-banner"><span><b>★ Accomplished!</b> You earned 5 stars for this celebration.</span></div>`:`<div class="done-banner"><span><b>Did the magic happen?</b> Mark it accomplished to earn 5★.</span><button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Mark accomplished</button></div>`}`}
@@ -1283,6 +1337,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
  if(ETAB==='guests'){const g=e.guests||[],c=k=>g.filter(x=>x.rsvp===k).length;
   h+=`<div class="stats"><div class="stat"><b>${g.length}</b><span>Invited</span></div><div class="stat"><b>${c('yes')}</b><span>Coming</span></div><div class="stat"><b>${c('maybe')}</b><span>Maybe</span></div><div class="stat"><b>${c('no')}</b><span>Can't make it</span></div></div>
   <div class="form" style="margin-top:16px"><label class="f">Expected attendees<input type="number" min="0" data-ef="guestsExpected" data-id="${esc(e.id)}" value="${esc(e.guestsExpected)}"></label>
+  <label class="f full">Notes for guests<textarea data-ef="gnote" data-id="${esc(e.id)}" rows="2" placeholder="e.g. Bring a gift under AED 50 for the exchange ♡">${esc(e.gnote)}</textarea><span class="sm muted" style="font-weight:500">Shows on the invitation message and card.</span></label>
   <label class="f">Add a guest<span class="add" style="margin:0"><input id="ng" placeholder="Name"><button class="btn soft" data-act="gadd" data-id="${esc(e.id)}">Add</button></span></label></div>
   <div class="invbar"><button class="btn" data-act="invite" data-id="${esc(e.id)}">✉ RSVP invitation</button><span class="sm muted">A ready-made message with each guest's name and your event details</span></div>
   <div style="margin-top:12px">${g.map(x=>`<div class="row"><span class="grow t">${esc(x.name)}${x.sent?`<small class="invsent">✉ invite sent ${esc(fdate(x.sent))}</small>`:''}</span><button class="invbtn" data-act="invite" data-id="${esc(e.id)}" data-g="${esc(x.id)}" aria-label="Invitation for ${esc(x.name)}" title="Invitation for ${esc(x.name)}">✉</button><select style="width:150px" data-g="${esc(x.id)}" data-id="${esc(e.id)}" aria-label="RSVP for ${esc(x.name)}">${[['invited','Invited'],['yes','Coming'],['maybe','Maybe'],['no',"Can't come"]].map(([k,l])=>`<option value="${k}" ${x.rsvp===k?'selected':''}>${l}</option>`).join('')}</select><button class="x" data-act="gdel" data-id="${esc(e.id)}" data-g="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">${ic('x')}</button></div>`).join('')||'<div class="empty">No guests yet.</div>'}</div>`}
@@ -1299,10 +1354,11 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   :`<div class="itempty"><p>No itinerary yet. List what happens and when, from the first guest arriving to the last goodbye ♡</p><button class="btn soft" data-act="itsuggest" data-id="${esc(e.id)}">✨ Suggest one for ${esc(TN[e.type]||'this event')}</button></div>`}
   <div class="itadd"><b>Add to the itinerary</b><div class="itaddrow"><label class="f">Time${timeSel('id="itT"',nextItTime(e),'No time')}</label><label class="f">What's happening<input id="itN" placeholder="e.g. Guests arrive, cake & candles"></label><button class="btn" data-act="itadd" data-id="${esc(e.id)}">${ic('plus')} Add</button></div></div>`}
  if(ETAB==='details'){const f=(k,l,t='text')=>`<label class="f">${l}<input type="${t}" data-ef="${k}" data-id="${esc(e.id)}" value="${esc(e[k])}"></label>`;
-  h+=`<div class="form">${f('name','Event name')}${f('date','Date','date')}<label class="f">Time${timeSel(`data-ef="time" data-id="${esc(e.id)}"`,e.time,'No set time')}</label><label class="f">Where<select data-ef="venue" data-id="${esc(e.id)}">${VENUES.map(v=>`<option ${e.venue===v?'selected':''}>${v}</option>`).join('')}</select></label>${f('location','Location')}${f('theme','Theme')}${f('dress','Dress code')}
+  h+=`<div class="ith dethd"><h3>${ic('pencil')}Edit details</h3><button class="btn" data-act="dsave" data-id="${esc(e.id)}">Save</button></div><div class="form">${f('name','Event name')}${f('date','Date','date')}<label class="f">Time${timeSel(`data-ef="time" data-id="${esc(e.id)}"`,e.time,'No set time')}</label><label class="f">Where<select data-ef="venue" data-id="${esc(e.id)}">${VENUES.map(v=>`<option ${e.venue===v?'selected':''}>${v}</option>`).join('')}</select></label>${f('location','Location')}${f('theme','Theme')}${f('dress','Dress code')}
   <label class="tog"><input type="checkbox" data-ef="yearly" data-id="${esc(e.id)}" ${e.yearly?'checked':''}><b>Yearly event</b></label>
   <label class="f full">Notes & inspiration<textarea data-ef="notes" data-id="${esc(e.id)}">${esc(e.notes)}</textarea></label>
   ${(n!=null&&n<=0)||e.celebrated?`<label class="f full">Memories from the day<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="What made it magical?">${esc(e.memory)}</textarea></label><div class="full"><b class="sm" style="color:var(--plum)">Photos from the day</b>${photosBlock(e)}</div>`:''}</div>
+  <div class="nav" style="margin-top:14px"><button class="btn ghost" data-act="dsave" data-id="${esc(e.id)}" data-cancel="1">Cancel</button><button class="btn" data-act="dsave" data-id="${esc(e.id)}">Save details</button></div>
   <div class="sec"><h4>Surprise lock</h4><p class="sm" style="margin:0 0 10px">${e.lock?'This event is locked. Its name and details stay hidden everywhere in FairyHost until you unlock it.':'Planning a surprise? Lock this event with a password.'}</p>
   <div class="form"><label class="f">${e.lock?'New password':'Password'}<input type="password" id="lp1" autocomplete="new-password"></label><label class="f">Confirm password<input type="password" id="lp2" autocomplete="new-password"></label><label class="f full">Hint (optional)<input id="lph" value="${esc(e.lock?.hint||'')}"></label></div>
   <div class="nav" style="margin-top:12px">${e.lock?`<button class="btn ghost" data-act="lockoff" data-id="${esc(e.id)}">Remove lock</button>`:'<span></span>'}<button class="btn" data-act="lockset" data-id="${esc(e.id)}">${ic('lock')} ${e.lock?'Change password':'Lock this event'}</button></div>
@@ -1470,7 +1526,7 @@ function sample(){const at=k=>{const d=today();d.setDate(d.getDate()+k);return y
 
 /* ===== SETTINGS ===== */
 const VT=document.documentElement.dataset.theme||'';
-const dnGet=()=>{if(PR&&['day','night','auto'].includes(PR.dn))return PR.dn;try{return localStorage.getItem('fh-dn')||'auto'}catch(e){return 'auto'}};
+const dnGet=()=>{if(PR&&['day','night','auto'].includes(PR.dn))return PR.dn;try{return localStorage.getItem('fh-dn')||'day'}catch(e){return 'day'}};
 function applyDN(){const v=dnGet(),r=document.documentElement,cs=v==='day'?'light':v==='night'?'dark':'';if(v==='day')r.dataset.theme='light';else if(v==='night')r.dataset.theme='dark';else if(VT)r.dataset.theme=VT;else delete r.dataset.theme;
  [r,document.body].forEach(el=>{if(!el)return;if(cs)el.style.setProperty('color-scheme',cs,'important');else el.style.removeProperty('color-scheme')})}
 new MutationObserver(()=>{const v=dnGet(),want=v==='day'?'light':v==='night'?'dark':null;if(want&&(document.documentElement.dataset.theme!==want||document.documentElement.style.getPropertyValue('color-scheme')!==want))applyDN()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','style']});
@@ -1493,7 +1549,7 @@ function vSettings(){const dn=dnGet(),evs=Object.values(EV),nt=evs.reduce((a,e)=
  </section>
  <h4 class="sgt">Planning</h4><section class="sgrp">
   ${dt('cats','list','My categories',`${(PR.cats||[]).length} of your own, ready in every new event`,`
-  ${(PR.cats||[]).map((c,ci)=>`<div class="sec"><h4><input value="${esc(c.n)}" data-scn="${ci}" aria-label="Category name"><button class="x" data-act="scdel" data-i="${ci}" aria-label="Delete ${esc(c.n)}">${ic('x')}</button></h4><div class="gl" style="margin:0">${(c.items||[]).map((t,ti)=>`<span class="chip">${esc(t)}<button data-act="sidel" data-i="${ci}" data-j="${ti}" aria-label="Remove ${esc(t)}">×</button></span>`).join('')||'<span class="muted sm">No items yet</span>'}</div><div class="add"><input data-sadd="${ci}" placeholder="Add an item, e.g. Hair appointment"><button class="btn soft" data-act="siadd" data-i="${ci}">Add</button></div></div>`).join('')}
+  ${(PR.cats||[]).map((c,ci)=>`<div class="sec"><h4><input value="${esc(c.n)}" data-scn="${ci}" aria-label="Category name"><button class="x" data-act="scdel" data-i="${ci}" aria-label="Delete ${esc(c.n)}">${ic('x')}</button></h4><div class="glist" style="margin:0">${(c.items||[]).map((t,ti)=>`<span class="chip">${esc(t)}<button data-act="sidel" data-i="${ci}" data-j="${ti}" aria-label="Remove ${esc(t)}">×</button></span>`).join('')||'<span class="muted sm">No items yet</span>'}</div><div class="add"><input data-sadd="${ci}" placeholder="Add an item, e.g. Hair appointment"><button class="btn soft" data-act="siadd" data-i="${ci}">Add</button></div></div>`).join('')}
   <div class="add" style="margin:6px 0 0"><input id="scname" placeholder="New category, e.g. Beauty & hair"><button class="btn" data-act="scadd">${ic('plus')} Add</button></div>`)}
   ${dt('install','plus','Install FairyHost','On your computer or phone',installPanel())}
  </section>
@@ -1578,6 +1634,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='hf'){HF=b.dataset.v;return render()}
  if(a==='ef'){EF=b.dataset.v;return render()}
  if(a==='invite')return inviteDlg(id,b.dataset.g);
+ if(a==='dsave'){const ae=document.activeElement;if(ae&&ae.blur)ae.blur();ETAB='overview';render();scrollTo({top:0,behavior:'smooth'});if(!b.dataset.cancel)toast('Details saved ♡');return}
+ if(a==='invcard')return cardDlg();
+ if(a==='cardshare'){const c=cardDlg.cur;if(!c||!c.file)return toast('Card is still being made, one second ✨');const d={files:[c.file],title:'Invitation: '+c.e.name};
+  if(navigator.canShare&&navigator.canShare(d)){navigator.share(d).then(()=>{c.mark();toast('Invitation card shared ♡')},()=>{})}else{c.save()}return}
+ if(a==='cardsave'){const c=cardDlg.cur;if(c&&c.file)c.save();return}
+ if(a==='cardback'){const c=cardDlg.cur;if(c&&c.url)URL.revokeObjectURL(c.url);return inviteDlg(c.e.id,c.g?c.g.id:'')}
  if(a==='cal')return calDlg(id);
  if(a==='calone'){const e=EV[id];calSave([e],`FairyHost-${slug(e.name)}.ics`);$('#dlg').innerHTML='';return}
  if(a==='calall'){calSave(list().filter(e=>!e.celebrated&&e.date&&dd(e.date)!=null&&dd(e.date)>=0).map(x=>EV[x.id]),'FairyHost-calendar.ics');return render()}
@@ -1704,6 +1766,7 @@ applyDN();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cu
    if(!mig){Object.values(EV).forEach(e=>{if(!remote[e.id]){remote[e.id]=e;put(e.id,e)}});if(!rp){rp=PR;put('_profile',PR)}try{localStorage.setItem('fh-migrated','1')}catch(e){}}}
   EV=remote;if(rp)PR={earned:{},unlocked:['poppy'],fairy:'poppy',garden:'fairy',cats:[],...rp};if(PR.cur&&/^[A-Z]{3}$/.test(PR.cur))cur=PR.cur;applyDN();lsSet('fh-events',EV);lsSet('fh-profile',PR);applyNames();applyLook();softRender();maybeWelcome()},()=>{col=null})}catch(e){col=null}})();
 }
+
 
 /* auto-grow itinerary text, close sort menu on outside tap */
 (()=>{const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};

@@ -194,14 +194,9 @@ main{position:relative;z-index:1}
 #bellpop{position:fixed;z-index:30;top:calc(70px + env(safe-area-inset-top));right:max(12px,calc(50% - 660px));width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px var(--shadow);padding:16px}
 #bellpop h3{font-size:22px;margin-bottom:8px}
 #bellpop .n{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(180deg,#fde6ee,#fbd5e3);cursor:pointer;transition:opacity .5s}
-#splash img{height:min(92dvh,760px);max-width:96vw;object-fit:contain;border-radius:28px;box-shadow:0 20px 60px rgba(176,72,116,.25)}
-#splash p{position:absolute;bottom:4dvh;margin:0;font-weight:700;color:#953563;background:rgba(255,255,255,.75);padding:8px 18px;border-radius:999px}
-#splash.out{opacity:0;pointer-events:none}
-#splash{overflow:hidden}#splash::before{content:"";position:absolute;inset:-60px;background:var(--spbg,none) center/cover no-repeat;filter:blur(40px) saturate(1.1);opacity:.5}
-#splash img,#splash p{position:relative;z-index:1}#splash p{position:absolute;bottom:calc(4dvh + env(safe-area-inset-bottom,0px))}
-@media(max-aspect-ratio:4/5){#splash::before{opacity:.8}#splash img{height:100vh;height:100dvh;width:auto;max-width:100vw;object-fit:contain;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
-#splash{animation:splashOut .5s ease 3.2s forwards}@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+#splash::before{content:"";position:absolute;inset:-60px;background:var(--spbg,none) center/cover no-repeat;filter:blur(40px) saturate(1.1);opacity:.5}
+#splash img,@media(max-aspect-ratio:4/5){#splash::before{opacity:.8}}
+@keyframes splashOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 h2,h3{font-style:italic}
 input.ck{appearance:none;-webkit-appearance:none;width:24px;height:24px;min-height:24px;padding:0;border:0;border-radius:0;background:var(--rose);display:inline-grid;cursor:pointer;flex:none;margin:0;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-7.3-4.5-9.2-9C1.4 8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 2.9 1.5-1.8 3-2.9 5-2.9 3.4 0 5.6 3.5 4.2 7-1.9 4.5-9.2 9-9.2 9z' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -580,6 +575,12 @@ select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
 .dethd{justify-content:space-between;align-items:center}
 .dethd .btn{min-height:40px;padding:6px 20px;font-size:15px}
 .cardprev{width:100%;aspect-ratio:90/65;border-radius:18px;box-shadow:0 10px 30px rgba(176,72,116,.22);display:block;background:var(--bg2);object-fit:cover;margin:6px 0 4px}
+
+/* accomplished celebration + memories actions */
+.congr{text-align:center;max-width:420px}
+.congr .congrf{display:block;width:150px;margin:0 auto 4px}.congr .congrf img{width:100%}
+.congr h3{font-size:30px;margin:4px 0 0}.congr .congrs{font-family:var(--fs,'Great Vibes'),cursive;font-size:40px;color:var(--rose);margin:0 0 8px;line-height:1.1}
+.memdel{color:var(--late)!important}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -1283,7 +1284,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   <div class="ovrows">${sel.slice(0,10).map(t=>tdRow(e,t,'etab',false,true)).join('')||tdNone(EF,ts.length)}</div>${sel.length>10?`<button class="ovlink ovmore" data-act="etab" data-v="todo">See all ${sel.length} to-dos ${ARW}</button>`:''}`})()}
   <div class="rvtot"><span>Total amount</span><b>${money(e.budget)}</b></div>
   <div class="nav"><button class="btn ghost" data-act="etab" data-v="todo">View Full Plan</button><button class="btn" data-act="addtask">Add Task ${ic('plus')}</button></div>
-  ${e.celebrated?`<div class="done-banner"><span><b>★ Accomplished!</b> You earned 5 stars for this celebration.</span></div>`:`<div class="done-banner"><span><b>Did the magic happen?</b> Mark it accomplished to earn 5★.</span><button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Mark accomplished</button></div>`}`}
+  ${e.celebrated?`<div class="done-banner"><span><b>★ Accomplished!</b> You created magic! You earned 5 stars for this celebration.</span><button class="btn ghost" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo</button></div>`:`<div class="done-banner"><span><b>Did the magic happen?</b> Mark it accomplished to earn 5★.</span><button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Mark accomplished</button></div>`}`}
  if(ETAB==='bookings'){const bk=e.tasks.filter(t=>t.kind==='book');
   h+=`<div class="sum" style="margin:6px 0"><h3 style="font-size:22px">Bookings & payments</h3><span style="color:var(--rose)">${bk.filter(t=>t.status==='booked'||t.status==='done').length} of ${bk.length} secured</span></div>
   ${bk.map(t=>`<div class="chk ${t.status==='done'?'done':''}"><input type="checkbox" class="ck" data-act="qdone" data-id="${esc(e.id)}" data-t="${esc(t.id)}" ${t.status==='done'?'checked':''} aria-label="Mark ${esc(t.title)} done"><span class="grow"><span class="t">${esc(t.title)}</span><small><span class="due ${dueCls(t.due)}">${dueTxt(t.due)}</span>${amt(t)?' · '+money(amt(t)):''}</small></span><select data-bk="${esc(t.id)}" data-id="${esc(e.id)}" style="width:150px;min-height:40px" aria-label="Booking status for ${esc(t.title)}">${[['todo','To book'],['doing','Enquired'],['booked','Booked / paid'],['done','Done']].map(([k,l])=>`<option value="${k}" ${t.status===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')||'<div class="empty">No bookings in this plan. Add one in To-Do with the type “Booking”.</div>'}`}
@@ -1403,7 +1404,7 @@ function openPhoto(id,pid){const e=EV[id],p=(e?.photos||[]).find(x=>x.id===pid);
 function memItem(e){const s=stats(e);if(e.masked)return `<div class="dd" style="padding:4px 10px">${evRow(e)}</div>`;const dk='mem:'+e.id,np=(e.photos||[]).length;
  return `<details class="dd" data-dk="${esc(dk)}" ${OPEN[dk]?'open':''}><summary>${np?`<img class="thumb sm" data-pid="${esc(e.photos[0].id)}" ${e.photos[0].aid?`src="/_blob/${esc(e.photos[0].aid)}"`:''} alt="">`:thumb(e,'sm')}<span class="grow"><span class="ddn" style="display:block">${esc(e.name)}</span><span class="sm muted">${esc(fdate(e.date))}${np?` · ${np} photo${np>1?'s':''}`:''}${e.memory?' · ♡ notes':''}${e.celebrated?' · accomplished':''}</span></span><button class="memstar ${e.fav?'on':''}" data-act="fav" data-id="${esc(e.id)}" aria-pressed="${!!e.fav}" aria-label="${e.fav?'Remove from':'Add to'} favorites" title="${e.fav?'Remove from':'Add to'} favorites">${e.fav?'★':'☆'}</button><span class="chev">${ic('fwd')}</span></summary>
  <div style="padding:4px 16px 16px"><p class="sm muted" style="margin:0 0 8px">${s.done}/${s.n} tasks · ${money(s.act)} spent · <button class="vlink" style="display:inline;width:auto;margin:0" data-act="open" data-id="${esc(e.id)}">Open event ›</button></p>
- <div class="nav" style="margin:0 0 10px;justify-content:flex-start">${e.celebrated?'':`<button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Accomplished (+5)</button>`}${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan again next year</button>`:''}</div>
+ <div class="nav" style="margin:0 0 10px;justify-content:flex-start">${e.celebrated?'':`<button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Accomplished (+5)</button>`}${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan again next year</button>`:''}<button class="btn soft" data-act="copyev" data-id="${esc(e.id)}">⧉ Copy event</button>${e.celebrated?`<button class="btn ghost" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo accomplished</button>`:''}<button class="btn ghost memdel" data-act="edel" data-id="${esc(e.id)}">${ic('x')} Delete</button></div>
  <label class="f">What made it magical?<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="Favourite moments, who came, what to repeat next time…">${esc(e.memory)}</textarea></label>${photosBlock(e)}</div></details>`}
 function vMem(){const p=past(),fav=p.filter(e=>!e.masked&&e.fav);
  const grp=(k,icon,title,arr,none)=>{const on=MORE.has(k);return `<section class="pgrp memgrp ${on?'on':''}"><button class="pgh" data-act="more" data-g="${k}" aria-expanded="${on}">${icon}<span class="pgt">${title}</span><span class="pgn">${arr.length}</span><span class="pgb">${on?'Collapse':'Show all'}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>${on?`<div class="pgbody"><div class="ddlist">${arr.map(memItem).join('')||`<p class="ovnone">${none}</p>`}</div></div>`:''}</section>`};
@@ -1476,6 +1477,11 @@ async function ask(q){try{ctl?.abort()}catch(e){}CHAT.push({role:'user',content:
  finally{clearTimeout(timer)}drawChat()}
 
 /* ===== actions ===== */
+function copyEvent(id){const e=EV[id];if(!e)return;const c=JSON.parse(JSON.stringify(e));
+ const n={...c,id:uid(),copyOf:e.id,name:e.name+' (copy)',memory:'',photos:[],fav:false,celebrated:false,sample:false,masked:false,created:Date.now(),
+  guests:(c.guests||[]).map(g=>({...g,id:uid(),rsvp:'invited',sent:''})),itin:(c.itin||[]).map(x=>({...x,id:uid(),done:false})),
+  tasks:(c.tasks||[]).map(t=>({...t,id:uid(),status:'todo',est:t.act||t.est,act:''}))};
+ delete n._before;delete n.repeatOf;save(n);go('ev-'+n.id);setTimeout(()=>{ETAB='details';render();scrollTo({top:0});toast('Copied ♡ Change the name, date and anything you like')},120)}
 function repeat(id){const e=EV[id],d=pd(e.date),t0=today();let y=d.getFullYear()+1;while(new Date(y,d.getMonth(),d.getDate())<t0)y++;
  const nd=new Date(y,d.getMonth(),d.getDate()),shift=Math.round((nd-d)/864e5);
  const n={...JSON.parse(JSON.stringify(e)),id:uid(),repeatOf:e.id,date:ymd(nd),memory:'',celebrated:false,sample:false,created:Date.now(),name:e.name.replace(String(d.getFullYear()),String(y)),
@@ -1614,7 +1620,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='itdel'){const e=EV[id];e.itin=(e.itin||[]).filter(x=>x.id!==b.dataset.i);save(e);return render()}
  if(a==='itsuggest'){const e=EV[id],st=e.time||'18:00';e.itin=(ITIN[e.type]||ITIN.other).map(([m,t])=>({id:uid(),time:snap30(addMin(st,m)),title:t,note:'',done:false}));save(e);render();return toast(`A starting plan from ${e.time?niceTime(e.time):'6:00 PM'}. Change anything you like ♡`)}
  if(a==='invcopy'){const c=inviteDlg.cur;copyText($('#invtxt').value);c&&c.mark();return}
- if(a==='invshare'){const c=inviteDlg.cur;navigator.share({title:'Invitation: '+c.e.name,text:$('#invtxt').value}).then(()=>{c.mark();toast('Invitation shared ♡')},()=>{});return}
+ if(a==='invshare'){const c=inviteDlg.cur,v=$('#invtxt').value,m=v.match(/https?:\/\/\S+/);navigator.share(m?{text:v.replace(m[0],'').replace(/💌 Your invitation:\s*$/,'💌 Your invitation:').trimEnd(),url:m[0]}:{title:'Invitation: '+c.e.name,text:v}).then(()=>{c.mark();toast('Invitation shared ♡')},()=>{});return}
  if(a==='fav'){ev.preventDefault();ev.stopPropagation();const e=EV[id];if(!e)return;e.fav=!e.fav;save(e);toast(e.fav?'Added to Favorites ★':'Removed from Favorites');return render()}
  if(a==='addtog'){ADDOPEN=!ADDOPEN;render();if(ADDOPEN)setTimeout(()=>$('#nt')?.focus(),30);return}
  if(a==='hi'){const n=upcoming().length||1;HI=(HI+(+b.dataset.v)+n)%n;HF='all';return render()}
@@ -1622,7 +1628,15 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='sample')return sample();
  if(a==='choose'){PR.fairy=b.dataset.v;saveP();applyTheme();toast(`${FB[PR.fairy].name} is now your fairy ♡`);return render()}
  if(a==='unlock'){if(keysFree()<1)return;PR.unlocked=[...PR.unlocked,b.dataset.v];PR.fairy=b.dataset.v;saveP();const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,`Hello, ${FB[b.dataset.v].name}!`,24);render();return}
- if(a==='celebrate'){const e=EV[id];e.celebrated=true;save(e);earn('e:'+id,5,b);return render()}
+ if(a==='celebrate'){const e=EV[id];const snap=JSON.parse(JSON.stringify(e));delete snap._before;e._before=snap;
+  (e.tasks||[]).forEach(t=>{if(t.status!=='done')t.status='done'});(e.itin||[]).forEach(x=>x.done=true);e.celebrated=true;save(e);earn('e:'+id,5,b);render();
+  $('#dlg').innerHTML=`<div class="dlg"><div class="congr"><span class="congrf">${fairyImg(fairy(),6)}</span><h3>Congratulations! ✨</h3><p class="congrs">You created magic!</p><p>“${esc(e.name)}” is accomplished. Every to-do is ticked and it now rests in your Memories with 5★ added to your jar.</p><div class="nav" style="justify-content:center;flex-wrap:wrap"><button class="btn ghost" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo</button><button class="btn" data-act="congr-mem">See my Memories ♡</button></div></div></div>`;return}
+ if(a==='congr-mem'){$('#dlg').innerHTML='';return go('memories')}
+ if(a==='uncelebrate'){const e=EV[id];if(!e)return;const keep={memory:e.memory,photos:e.photos,fav:e.fav};
+  if(e._before){const b0=e._before;Object.keys(e).forEach(k=>delete e[k]);Object.assign(e,b0,keep);e.celebrated=false}else{e.celebrated=false}
+  delete e._before;save(e);if(PR.earned&&PR.earned['e:'+id]){delete PR.earned['e:'+id];saveP();const sn=$('#starn');if(sn)sn.textContent=starTotal()}
+  $('#dlg').innerHTML='';toast('Undone ♡ Back to how it was before');return render()}
+ if(a==='copyev'){const e=EV[id];if(!e)return;return confirmDlg(`Copy “${e.name}”? Everything inside it (to-dos, bookings, budget, itinerary, guests and notes) will be copied into a new event. You can then change the date and any details.`,()=>copyEvent(id),'Yes, copy it')}
  if(a==='wdraft'){lsSet('fh-draft',W);return toast('Draft saved ♡')}
  if(a==='draftload'){const d=lsGet('fh-draft',null);if(d){W=d;W.plan=null}return render()}
  if(a==='draftdel'){try{localStorage.removeItem('fh-draft')}catch(x){}return render()}
@@ -1669,7 +1683,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   e.tasks.push({id:uid(),title:t,sec,kind:$('#nk').value,due:$('#nd').value,pri:'med',status:'todo',est:'',act:$('#ne').value});save(e);toast('To-do added');return render()}
  if(a==='gadd'){const n=$('#ng').value.trim();if(!n)return;const e=EV[id];(e.guests=e.guests||[]).push({id:uid(),name:n,rsvp:'invited'});save(e);render();return $('#ng').focus()}
  if(a==='gdel'){const e=EV[id];e.guests=e.guests.filter(g=>g.id!==b.dataset.g);save(e);return render()}
- if(a==='edel')return confirmDlg(`"${EV[id].name}" and all its to-dos will be removed. Stars you earned stay in your jar.`,()=>{remove(id);toast('Event deleted');go('home')});
+ if(a==='edel')return confirmDlg(`"${EV[id].name}" and all its to-dos will be removed. Stars you earned stay in your jar.`,()=>{const fromMem=view()==='memories';remove(id);toast('Event deleted');fromMem?render():go('home')});
  if(a==='repeat')return repeat(id);
 });
 document.addEventListener('click',ev=>{const bp=$('#bellpop');if(!bp.hidden&&!bp.contains(ev.target)&&!ev.target.closest('[data-act=bell]'))bp.hidden=true});

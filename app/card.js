@@ -18,7 +18,7 @@ const dec=str=>{try{if(str[0]==='~')return unpack(str.slice(1).split('~').map(v=
 /* data: {n:name, f:guest first name, d:'YYYY-MM-DD', t:'HH:MM', v:venue, c:dress code, o:note} */
 async function draw(D,img){img=img||(n=>'img/'+n);
  try{await Promise.all(['400 64px "Great Vibes"','italic 600 38px "Fraunces"','700 20px "Quicksand"'].map(f=>document.fonts.load(f)))}catch(_){}
- const [bg,iCal,iClock,iPin,iDress,iNote,fy]=await Promise.all(['inv-bg.webp','ic-cal.png','ic-clock.png','ic-pin.png','ic-dress.png','ic-note.png','inv-poppy.png'].map(n=>loadImg(img(n))));
+ const [bg,iCal,iClock,iPin,iDress,iNote,fy]=await Promise.all(['inv-bg.webp','ic-cal.png','ic-clock.png','ic-pin.png','ic-dress.png','ic-note.png','inv-poppy.webp'].map(n=>loadImg(img(n))));
  const W=900,H=650,S=1.2,CX=W/2+48,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.scale(S,S);
  const LS=v=>{if('letterSpacing' in x)x.letterSpacing=v};
  {const r=H/bg.height,bw=bg.width*r,cut=W*.46,sw=cut/r;x.drawImage(bg,(W-bw)/2,0,bw,H);

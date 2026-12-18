@@ -1034,7 +1034,7 @@ function copyText(t){const done=()=>toast('Message copied ♡ Paste it into your
 /* ===== INVITATION CARD ===== */
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 function cardData(e,g){const venue=(e.location||'').trim()||(e.venue||'').trim();return {n:lsLocked(e)?'A little surprise ♡':e.name,f:g?(g.name.trim().split(/\s+/)[0]||''):'',d:e.date||'',t:e.time||'',v:venue,c:(e.dress||'').trim(),o:(e.gnote||'').trim()}}
-const INV_BASE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?new URL('invite.html',location.href).href:'https://fairyhost-app.vercel.app/invite.html';
+const INV_BASE=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)?new URL('i.html',location.href).href:'https://fairyhost-app.vercel.app/i.html';
 const inviteLink=(e,g)=>INV_BASE+'#'+FHCard.enc(cardData(e,g));
 async function makeCard(e,g){const cv=await FHCard.draw(cardData(e,g),IMGS);return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 const lsLocked=e=>typeof isLocked==='function'&&isLocked(e);

@@ -4,8 +4,16 @@ const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const fmtDate=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return '';const d=new Date(+m[1],+m[2]-1,+m[3]);return `${WD[d.getDay()]}, ${d.getDate()} ${MS[d.getMonth()]} ${d.getFullYear()}`};
 const fmtTime=t=>{const m=/^(\d{1,2}):(\d\d)/.exec(t||'');if(!m)return '';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`};
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
-const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const dec=str=>{try{const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=Uint8Array.from(s,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}};
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const SEP='\u0001';
+/* compact: fields joined by a control char, date as YYYYMMDD, time as HHMM, empty tail dropped */
+const esc1=v=>encodeURIComponent(v).replace(/[_~!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g,'_');
+/* readable & short: ~Name~Guest~YYYYMMDD~HHMM~Venue~Dress~Note  (spaces as _) */
+const enc=o=>{const a=[o.n||'',o.f||'',(o.d||'').replace(/-/g,''),(o.t||'').replace(':',''),o.v||'',o.c||'',o.o||''];while(a.length&&!a[a.length-1])a.pop();return '~'+a.map(esc1).join('~')};
+const unpack=a=>{const d=a[2]||'',tm=a[3]||'';return {n:a[0]||'',f:a[1]||'',d:d.length===8?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):'',t:tm.length===4?tm.slice(0,2)+':'+tm.slice(2):'',v:a[4]||'',c:a[5]||'',o:a[6]||''}};
+const dec=str=>{try{if(str[0]==='~')return unpack(str.slice(1).split('~').map(v=>decodeURIComponent(v.replace(/_/g,' '))));let p=str.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const t=new TextDecoder().decode(Uint8Array.from(atob(p),c=>c.charCodeAt(0)));
+  if(t[0]==='{')return JSON.parse(t);
+  const a=t.split(SEP),d=a[2]||'',tm=a[3]||'';return {n:a[0]||'',f:a[1]||'',d:d.length===8?d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6):'',t:tm.length===4?tm.slice(0,2)+':'+tm.slice(2):'',v:a[4]||'',c:a[5]||'',o:a[6]||''}}catch(e){return null}};
 
 /* data: {n:name, f:guest first name, d:'YYYY-MM-DD', t:'HH:MM', v:venue, c:dress code, o:note} */
 async function draw(D,img){img=img||(n=>'img/'+n);

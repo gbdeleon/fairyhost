@@ -587,9 +587,19 @@ select.itt{width:128px;min-height:40px;font-weight:800;color:var(--rose)}
 .mlink{border:0;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--rose);padding:6px 8px;border-radius:999px}
 .mlink:hover{background:var(--bg2)}.mlink.del{color:var(--late)}
 .memrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
-.memrow .f{margin:0}.memrow textarea{min-height:110px}
-.memrow .photos{margin:0;grid-template-columns:repeat(auto-fill,110px);max-width:min(50vw,360px);justify-content:end}
-@media(max-width:600px){.memlinks{flex-wrap:nowrap;gap:0;margin-left:-6px}.mlink{font-size:13px;padding:5px 6px;white-space:nowrap}.memrow .photos{grid-template-columns:repeat(auto-fill,92px);max-width:46vw}.memrow textarea{min-height:92px}}
+.memlab{font-weight:700;color:var(--plum);font-size:15px;margin:0 0 8px;white-space:nowrap}.memrow textarea{min-height:110px;width:100%;margin:0}
+.memrow .photos{margin:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;max-width:min(50vw,360px)}.memrow .photos>.ph{width:110px;height:110px}
+@media(max-width:600px){.memgrp summary{gap:8px!important}.memgrp summary .thumb{width:46px!important;height:46px!important;flex:none}.memgrp summary .ddn{font-size:15px!important;letter-spacing:-.01em;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}.memgrp summary .grow{min-width:0}.memgrp .memdots,.memgrp .memstar{width:28px;height:30px;margin:0!important}.memgrp .mmwrap{margin-right:-6px}.memgrp .memstar{font-size:20px}.memgrp summary .chev{flex:none;width:18px;margin-left:-4px}.memgrp summary .chev svg.i{width:18px;height:18px}.memgrp summary{padding-left:10px!important;padding-right:10px!important}.memgrp summary .thumb{width:42px!important;height:42px!important}.memrow textarea::placeholder{font-size:13px}.memrow{gap:8px}.memrow .photos{gap:6px;max-width:40vw}.memrow .photos>.ph{width:72px;height:72px;border-radius:14px}.memrow .photos .ph.add span{font-size:11px;line-height:1.1}.memrow .photos .ph.add svg.i{width:18px;height:18px}.memrow textarea{min-height:72px}}
+
+.mmwrap{position:relative;flex:none}
+.memdots{width:40px;height:40px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--plum);display:grid;place-items:center}
+.memdots:hover{background:var(--bg2)}.memdots svg.i{width:24px;height:24px;stroke-width:3.2}
+.mmpop{position:absolute;right:0;top:44px;z-index:40;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+.mmpop[hidden]{display:none}
+.mmpop button{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;font:inherit;font-weight:600;font-size:15px;color:var(--plum);padding:10px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.mmpop button:hover{background:var(--bg2)}.mmpop button svg.i{width:17px;height:17px;color:var(--rose)}
+.mmpop .del,.mmpop .del svg.i{color:var(--late)}
+.memyr{display:flex;justify-content:flex-end;margin:0 0 10px}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -835,7 +845,7 @@ other:'M12 3c.6 4 2 6 6 6.5-4 .5-5.4 2.5-6 6.5-.6-4-2-6-6-6.5 4-.5 5.4-2.5 6-6.5
 list:'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2 2.3-2.2M4 18l1.2 1.2 2.3-2.2',purse:'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 8V6a4 4 0 0 1 8 0v2M15 14h2',
 heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',auto:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18'};
 const IMGS=n=>'img/'+n;
-Object.assign(P,{pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
+Object.assign(P,{dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.other}"/></svg>`;
 
 /* fairies: id, name, title, loves, hue, sat, accent lightness */
@@ -1411,16 +1421,19 @@ function openPhoto(id,pid){const e=EV[id],p=(e?.photos||[]).find(x=>x.id===pid);
 
 /* ===== MEMORIES ===== */
 function memItem(e){const s=stats(e);if(e.masked)return `<div class="dd" style="padding:4px 10px">${evRow(e)}</div>`;const dk='mem:'+e.id,np=(e.photos||[]).length;
- return `<details class="dd" data-dk="${esc(dk)}" ${OPEN[dk]?'open':''}><summary>${np?`<img class="thumb sm" data-pid="${esc(e.photos[0].id)}" ${e.photos[0].aid?`src="/_blob/${esc(e.photos[0].aid)}"`:''} alt="">`:thumb(e,'sm')}<span class="grow"><span class="ddn" style="display:block">${esc(e.name)}</span><span class="sm muted">${esc(fdate(e.date))}${np?` · ${np} photo${np>1?'s':''}`:''}${e.memory?' · ♡ notes':''}${e.celebrated?' · accomplished':''}</span></span><button class="memstar ${e.fav?'on':''}" data-act="fav" data-id="${esc(e.id)}" aria-pressed="${!!e.fav}" aria-label="${e.fav?'Remove from':'Add to'} favorites" title="${e.fav?'Remove from':'Add to'} favorites">${e.fav?'★':'☆'}</button><span class="chev">${ic('fwd')}</span></summary>
- <div style="padding:4px 16px 16px"><div class="memact"><span class="sm muted">${s.done}/${s.n} tasks · ${money(s.act)} spent</span><span class="memlinks"><button class="mlink" data-act="open" data-id="${esc(e.id)}">Open event ›</button><button class="mlink" data-act="copyev" data-id="${esc(e.id)}">⧉ Copy</button>${e.celebrated?`<button class="mlink" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo</button>`:''}<button class="mlink del" data-act="edel" data-id="${esc(e.id)}">✕ Delete</button></span></div>
+ return `<details class="dd" data-dk="${esc(dk)}" ${OPEN[dk]?'open':''}><summary>${np?`<img class="thumb sm" data-pid="${esc(e.photos[0].id)}" ${e.photos[0].aid?`src="/_blob/${esc(e.photos[0].aid)}"`:''} alt="">`:thumb(e,'sm')}<span class="grow"><span class="ddn" style="display:block">${esc(e.name)}</span><span class="sm muted">${esc(fdate(e.date))}${np?` · ${np} photo${np>1?'s':''}`:''}${e.memory?' · ♡ notes':''}</span></span><span class="mmwrap"><button class="memdots" data-act="memmenu" aria-label="More options" title="More options">${ic('dots')}</button><span class="mmpop" hidden><button data-act="open" data-id="${esc(e.id)}">${ic('fwd')}Open event</button><button data-act="copyev" data-id="${esc(e.id)}">⧉ Copy event</button>${e.celebrated?`<button data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo accomplished</button>`:''}<button class="del" data-act="edel" data-id="${esc(e.id)}">${ic('x')}Delete</button></span></span><button class="memstar ${e.fav?'on':''}" data-act="fav" data-id="${esc(e.id)}" aria-pressed="${!!e.fav}" aria-label="${e.fav?'Remove from':'Add to'} favorites" title="${e.fav?'Remove from':'Add to'} favorites">${e.fav?'★':'☆'}</button><span class="chev">${ic('fwd')}</span></summary>
+ <div style="padding:4px 16px 16px"><p class="sm muted" style="margin:0 0 10px">${s.done}/${s.n} tasks · ${money(s.act)} spent</p>
  ${!e.celebrated||e.yearly?`<div class="nav" style="margin:2px 0 10px;justify-content:flex-start">${e.celebrated?'':`<button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Accomplished (+5)</button>`}${e.yearly?`<button class="btn soft" data-act="repeat" data-id="${esc(e.id)}">Plan again next year</button>`:''}</div>`:''}
- <div class="memrow"><label class="f">What made it magical?<textarea data-ef="memory" data-id="${esc(e.id)}" placeholder="Favourite moments, who came, what to repeat next time…">${esc(e.memory)}</textarea></label>${photosBlock(e)}</div></div></details>`}
-function vMem(){const p=past(),fav=p.filter(e=>!e.masked&&e.fav);
+ <div class="memlab">What made it magical?</div><div class="memrow"><textarea data-ef="memory" data-id="${esc(e.id)}" aria-label="What made it magical?" placeholder="Favourite moments, who came, what to repeat next time…">${esc(e.memory)}</textarea>${photosBlock(e)}</div></div></details>`}
+let MY='all';
+function vMem(){const all=past(),yrs=[...new Set(all.map(e=>(e.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();if(yrs.length<2||!yrs.includes(MY))MY='all';
+ const p=MY==='all'?all:all.filter(e=>(e.date||'').startsWith(MY)),fav=p.filter(e=>!e.masked&&e.fav);
+ const yf=yrs.length>1?`<div class="memyr"><details class="sortdd"><summary aria-label="Filter memories by year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>${MY==='all'?'By year':MY}<svg class="i cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="sortmenu"><span>Show memories from</span><button data-act="memyr" data-v="all" aria-pressed="${MY==='all'}">All years</button>${yrs.map(y=>`<button data-act="memyr" data-v="${y}" aria-pressed="${MY===y}">${y}</button>`).join('')}</div></details></div>`:'';
  const grp=(k,icon,title,arr,none)=>{const on=MORE.has(k);return `<section class="pgrp memgrp ${on?'on':''}"><button class="pgh" data-act="more" data-g="${k}" aria-expanded="${on}">${icon}<span class="pgt">${title}</span><span class="pgn">${arr.length}</span><span class="pgb">${on?'Collapse':'Show all'}<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>${on?`<div class="pgbody"><div class="ddlist">${arr.map(memItem).join('')||`<p class="ovnone">${none}</p>`}</div></div>`:''}</section>`};
- if(!p.length)return head('Memories','')+'<section class="panel empty">Past celebrations will rest here, with your notes and photos.</section>';
- return head('Memories','')+`<p class="muted" style="text-align:center;margin:-4px 0 10px">Tap a celebration to add what made it magical and your photos. Tap ☆ to keep it in Favorites ♡</p>
+ if(!all.length)return head('Memories','')+'<section class="panel empty">Past celebrations will rest here, with your notes and photos.</section>';
+ return head('Memories','')+`<p class="muted" style="text-align:center;margin:-4px 0 10px">Tap a celebration to add what made it magical and your photos. Tap ☆ to keep it in Favorites ♡</p>${yf}
  ${grp('mem:favs','<span class="memico">★</span>','Favorites',fav,'No favorites yet. Tap the ☆ on a memory to add it here.')}
- ${grp('mem:all',ic('memo'),'All Memories',p,'')}`}
+ ${grp('mem:all',ic('memo'),MY==='all'?'All Memories':'Memories of '+MY,p,'')}`}
 
 /* ===== FAIRIES ===== */
 function vFairies(){const tot=starTotal(),k=keysFree();
@@ -1576,6 +1589,8 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!$('#
 const app=$('#app');
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;const a=b.dataset.act,id=b.dataset.id;
  if(b.closest('summary'))ev.preventDefault();
+ if(a==='memmenu'){ev.stopPropagation();const pop=b.nextElementSibling,was=!pop.hidden;document.querySelectorAll('.mmpop').forEach(x=>x.hidden=true);pop.hidden=was;return}
+ if(b.closest('.mmpop'))b.closest('.mmpop').hidden=true;
  if(a==='welfresh'){PR.welcomed=true;saveP();$('#dlg').innerHTML='';return toast(`A fresh garden awaits, ${nick()} ♡`)}
  if(a==='welsample'){PR.welcomed=true;saveP();$('#dlg').innerHTML='';return sample()}
  if(a==='ask')return openChat();
@@ -1683,6 +1698,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='addtask'){ETAB='todo';ADDOPEN=true;render();const i=$('#nt');if(i){i.scrollIntoView({block:'center',behavior:'smooth'});i.focus()}return}
  if(a==='pf'){PF=b.dataset.v;return render()}
  if(a==='pg'){PG=b.dataset.v;return render()}
+ if(a==='memyr'){MY=b.dataset.v;return render()}
  if(a==='more'){const g=b.dataset.g;MORE.has(g)?MORE.delete(g):MORE.add(g);return render()}
  if(a==='qadd')return qaddDlg(id);
  if(a==='qa-ok'){const e=EV[$('#qa-ev').value],t=$('#qa-t').value.trim();if(!t)return toast('Write what needs doing first');e.tasks.push({id:uid(),title:t,sec:'other',kind:'do',due:$('#qa-d').value,pri:'med',status:'todo',est:'',act:''});save(e);$('#dlg').innerHTML='';toast('To-do added ♡');return render()}
@@ -1759,7 +1775,7 @@ applyDN();EV=lsGet('fh-events',{});PR={...PR,...lsGet('fh-profile',{})};if(PR.cu
 (()=>{const fit=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 document.addEventListener('input',ev=>{if(ev.target.matches&&ev.target.matches('textarea.itn'))fit(ev.target)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches&&ev.target.matches('textarea.itn')){ev.preventDefault();ev.target.blur()}});
-document.addEventListener('click',ev=>{document.querySelectorAll('details.sortdd[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false})});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.mmwrap'))document.querySelectorAll('.mmpop:not([hidden])').forEach(x=>x.hidden=true);document.querySelectorAll('details.sortdd[open]').forEach(d=>{if(!d.contains(ev.target))d.open=false})});
 const go=()=>document.querySelectorAll('textarea.itn').forEach(fit);
 new MutationObserver(()=>requestAnimationFrame(go)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',go)})();
 </script>

@@ -643,6 +643,13 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 #npt{flex:1;margin-top:14px;width:100%;border:0;border-radius:22px;background:var(--card);padding:18px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink,#5b2340);resize:none;box-shadow:0 4px 18px rgba(176,72,116,.08)}
 #npt:focus{outline:2px solid color-mix(in srgb,var(--rose) 40%,transparent)}
 html.npopen,html.npopen body{overflow:hidden}
+.srbtn{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit}.srbtn:disabled{opacity:.7}
+
+.itgrip{grid-area:d;align-self:center;justify-self:center;width:28px;height:34px;display:grid;place-items:center;font-size:19px;line-height:1;color:var(--rose);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;position:relative;z-index:1;border-radius:10px;background:var(--card)}
+.itgrip:active{cursor:grabbing}
+.itl .iti{transition:transform .16s ease}
+.itl .iti.drag{transition:none;z-index:5;background:var(--card);box-shadow:0 10px 26px rgba(176,72,116,.22);border-radius:16px}
+.itl .iti.drag .itgrip{color:#fff;background:var(--rose)}.itl .iti.drag .tpk{opacity:0}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -888,7 +895,7 @@ other:'M12 3c.6 4 2 6 6 6.5-4 .5-5.4 2.5-6 6.5-.6-4-2-6-6-6.5 4-.5 5.4-2.5 6-6.5
 list:'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2 2.3-2.2M4 18l1.2 1.2 2.3-2.2',purse:'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 8V6a4 4 0 0 1 8 0v2M15 14h2',
 heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',auto:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18'};
 const IMGS=n=>'img/'+n;
-Object.assign(P,{up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',share:'M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
+Object.assign(P,{refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',share:'M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.other}"/></svg>`;
 
 /* fairies: id, name, title, loves, hue, sat, accent lightness */
@@ -1072,18 +1079,23 @@ const ITIN={birthday:[[0,'Guests arrive & welcome drinks'],[30,'Games & mingling
  other:[[0,'Guests arrive'],[30,'Welcome'],[60,'Main activity'],[120,'Food & drinks'],[180,'Photos'],[210,'Goodbyes']]};
 const SLOTS=Array.from({length:48},(_,i)=>`${pad(Math.floor(i/2))}:${i%2?'30':'00'}`);
 const snap30=t=>{const r=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!r)return '';let v=Math.round(((+r[1])*60+(+r[2]))/30)*30%1440;return `${pad(Math.floor(v/60))}:${pad(v%60)}`};
-function timeSel(attrs,val,blank){const m=/^(\d{1,2}):(\d{2})/.exec(val||'');let h='',mm='00',ap='PM';
- if(m){const H=+m[1];ap=H>=12?'PM':'AM';h=String(H%12||12);mm=pad(+m[2])}else if(blank==null){h='6'}
- const mins=['00','30'];if(!mins.includes(mm)){mins.push(mm);mins.sort()}
- return `<span class="tpk"><input type="hidden" ${attrs} value="${esc(m?val:(blank==null?'18:00':''))}"><select class="tph" aria-label="Hour">${blank!=null?`<option value="" ${h?'':'selected'}>--</option>`:''}${Array.from({length:12},(_,i)=>i+1).map(x=>`<option ${String(x)===h?'selected':''}>${x}</option>`).join('')}</select><span class="tpc">:</span><select class="tpm" aria-label="Minutes">${mins.map(x=>`<option ${x===mm?'selected':''}>${x}</option>`).join('')}</select><select class="tpa" aria-label="AM or PM"><option ${ap==='AM'?'selected':''}>AM</option><option ${ap==='PM'?'selected':''}>PM</option></select></span>`}
-document.addEventListener('change',ev=>{const sel=ev.target.closest&&ev.target.closest('.tpk select');if(!sel)return;ev.stopPropagation();
- const k=sel.closest('.tpk'),hid=k.querySelector('input[type=hidden]'),h=k.querySelector('.tph').value;
- let v='';if(h){let H=(+h)%12;if(k.querySelector('.tpa').value==='PM')H+=12;v=pad(H)+':'+k.querySelector('.tpm').value}
- hid.value=v;hid.dispatchEvent(new Event('change',{bubbles:true}))},true);
+function timeSel(attrs,val,blank){const v=val||'',opts=SLOTS.includes(v)||!v?SLOTS:[...SLOTS,v].sort();
+ return `<select ${attrs}>${blank!=null?`<option value="" ${v?'':'selected'}>${blank}</option>`:''}${opts.map(t=>`<option value="${t}" ${t===v?'selected':''}>${niceTime(t)}</option>`).join('')}</select>`}
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function niceTime(t){const m=/^(\d{1,2}):(\d{2})/.exec(t||'');if(!m)return t||'';let h=+m[1];const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`}
 function inviteText(e,g){const first=g?(g.name.trim().split(/\s+/)[0]||'there'):'[Name]',nm=lsLocked(e)?'a little surprise ♡':e.name;
  return `Hi ${first}! ✨💖\nI'd love to invite you to join us for ${nm}! 🎉\nIt would be lovely to have you with us! 🥰\nPlease let me know if you can make it. Looking forward to seeing you! 💕\nHope to see you there! 🥂✨\n\n💌 Your invitation: ${inviteLink(e,g)}`}
+function itReorder(eid,from,to){const e=EV[eid];if(!e||from===to)return;const it=itinSorted(e),acts=it.map(x=>({title:x.title,note:x.note,done:x.done}));
+ const [m]=acts.splice(from,1);acts.splice(to,0,m);it.forEach((x,k)=>Object.assign(x,acts[k]));save(e);render();toast('Moved ♡ Times stay the same')}
+document.addEventListener('pointerdown',ev=>{const g=ev.target.closest('.itgrip');if(!g||!g.textContent)return;ev.preventDefault();
+ const row=g.closest('.iti'),rows=[...row.parentElement.querySelectorAll('.iti')],from=rows.indexOf(row),R=rows.map(r=>r.getBoundingClientRect()),y0=ev.clientY,H=R[from].height+parseFloat(getComputedStyle(row).marginBottom||0);
+ let to=from;row.classList.add('drag');try{g.setPointerCapture(ev.pointerId)}catch(_){}
+ const move=e=>{const dy=Math.max(R[0].top-R[from].top,Math.min(R[R.length-1].top-R[from].top,e.clientY-y0));row.style.transform=`translateY(${dy}px)`;
+  const cy=R[from].top+R[from].height/2+dy;to=R.findIndex(r=>cy<r.top+r.height);if(to<0)to=R.length-1;
+  rows.forEach((r,i)=>{if(i===from)return;let s2=0;if(from<to&&i>from&&i<=to)s2=-(R[i].top-R[i-1].top);if(from>to&&i<from&&i>=to)s2=R[i+1].top-R[i].top;r.style.transform=s2?`translateY(${s2}px)`:''})};
+ const up=()=>{g.removeEventListener('pointermove',move);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);
+  rows.forEach(r=>{r.style.transform='';r.classList.remove('drag')});if(to!==from)itReorder(g.dataset.id,from,to)};
+ g.addEventListener('pointermove',move);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
 function notesPage(id){const e=EV[id];if(!e)return;let pg=$('#npage');if(!pg){pg=document.createElement('div');pg.id='npage';document.body.appendChild(pg)}
  pg.innerHTML=`<div class="np"><header class="nph"><button class="npb" data-npclose aria-label="Back">${ic('back')}</button><div><h2>${esc(e.name)}</h2><p>${esc(fdate(e.date))}${e.time?' · '+esc(niceTime(e.time)):''}</p></div><span class="npsv" id="npsv">Saved ♡</span></header>
  <textarea id="npt" placeholder="Write anything here: who brings what, the playlist, the cake order, little reminders…">${esc(e.itnotes||'')}</textarea></div>`;
@@ -1398,7 +1410,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   ${items.length?cats.filter(c=>items.some(t=>t.sec===c.k)).map(c=>`<div class="rvh"><span class="ddn">${esc(c.n)}</span></div><div class="rvg">${items.filter(t=>t.sec===c.k).map(t=>`<div class="entry2 bamt"><span>${esc(t.title)}</span><input type="number" min="0" inputmode="decimal" data-tf="amt" data-id="${esc(e.id)}" data-t="${esc(t.id)}" value="${amt(t)||''}" placeholder="Amount" aria-label="Amount for ${esc(t.title)}"></div>`).join('')}</div>`).join(''):'<div class="empty">No bookings or things to buy in this plan yet.</div>'}`}
  if(ETAB==='itin'){const it=itinSorted(e),a=x=>`data-id="${esc(e.id)}" data-i="${esc(x.id)}"`;
   h+=`<div class="ith"><h3>${ic('clock')}Event itinerary</h3><span class="muted sm">${esc(fdate(e.date))}${e.time?' · starts '+esc(niceTime(e.time)):''}${it.length?` · ${it.length} item${it.length>1?'s':''}`:''}</span>${it.length?`<button class="btn soft itshare" data-act="itshare" data-id="${esc(e.id)}">${ic('share')} Share</button>`:''}</div>
-  ${it.length?`<div class="itl">${it.map((x,ix)=>`<div class="iti ${x.done?'done':''}"><span class="itmv"><button data-act="itmv" data-v="-1" ${a(x)} aria-label="Move up" ${ix===0?'disabled':''}>${ic('up')}</button><button data-act="itmv" data-v="1" ${a(x)} aria-label="Move down" ${ix===it.length-1?'disabled':''}>${ic('down')}</button></span>${timeSel(`class="itt" data-itf="time" ${a(x)} aria-label="Time"`,x.time,'No time')}<span class="itb"><textarea class="itn" rows="1" data-itf="title" ${a(x)} placeholder="What's happening" aria-label="Activity">${esc(x.title)}</textarea></span><button class="x" data-act="itdel" ${a(x)} aria-label="Remove ${esc(x.title)}">${ic('x')}</button></div>`).join('')}</div>`
+  ${it.length?`<div class="itl">${it.map((x,ix)=>`<div class="iti ${x.done?'done':''}"><span class="itgrip" ${a(x)} role="button" aria-label="Hold and drag to move ${esc(x.title)}" title="Hold and drag to move">${it.length>1?'♡':''}</span>${timeSel(`class="itt" data-itf="time" ${a(x)} aria-label="Time"`,x.time,'No time')}<span class="itb"><textarea class="itn" rows="1" data-itf="title" ${a(x)} placeholder="What's happening" aria-label="Activity">${esc(x.title)}</textarea></span><button class="x" data-act="itdel" ${a(x)} aria-label="Remove ${esc(x.title)}">${ic('x')}</button></div>`).join('')}</div>`
   :`<div class="itempty"><p>No itinerary yet. List what happens and when, from the first guest arriving to the last goodbye ♡</p><button class="btn soft" data-act="itsuggest" data-id="${esc(e.id)}">✨ Suggest one for ${esc(TN[e.type]||'this event')}</button></div>`}
   <div class="itadd"><b>Add to the itinerary</b><div class="itaddrow"><label class="f">Time${timeSel('id="itT"',nextItTime(e),'No time')}</label><label class="f">What's happening<input id="itN" placeholder="e.g. Guests arrive, cake & candles"></label><button class="btn" data-act="itadd" data-id="${esc(e.id)}">${ic('plus')} Add</button></div></div>
   <button class="itnotesbtn" data-act="itnotes" data-id="${esc(e.id)}"><span>📝</span><span><b>Notes</b><small>${e.itnotes?esc(e.itnotes.trim().split('\n')[0].slice(0,60)):'A blank page for anything else about the day'}</small></span>${ic('fwd')}</button>`}
@@ -1614,7 +1626,8 @@ function vSettings(){const dn=dnGet(),evs=Object.values(EV),nt=evs.reduce((a,e)=
   <div class="srow">${ic('memo')}<span class="srl">${evs.length} event${evs.length===1?'':'s'} · ${nt} to-dos · ${starTotal()}★<small>${mode==='db'?'Saved privately to your Claude account, on every device.':'Saved in this browser on this device.'}${locked?` ${locked} locked surprise${locked>1?'s are':' is'} left out of downloads.`:''}</small></span></div>
   ${dt('data','list','Backup & restore','Download, copy or restore your plans',`<div class="sbtns"><button class="btn" data-act="dljson">Download backup (.json)</button><button class="btn soft" data-act="dlcsv">Download to-dos (.csv)</button><button class="btn ghost" data-act="copyjson">Copy backup</button><label class="btn ghost" style="cursor:pointer">Restore from backup<input type="file" accept=".json,application/json" id="restore" hidden></label></div>
   <div class="sbtns" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">${samples?`<button class="btn ghost" data-act="rmsample">Remove ${samples} sample plan${samples>1?'s':''}</button>`:''}<button class="btn danger" data-act="erase">Erase all data & start fresh</button></div>`)}
- </section><p class="px-foot"><button type="button" data-px>Made with ♡ by Pixies</button></p>`}
+ </section>
+ <h4 class="sgt">App</h4><section class="sgrp"><button class="srow srbtn" type="button" data-refresh>${ic('refresh')}<span class="srl"><span data-rl>Get the latest version</span><small>Tap to get the latest version ✨ Your plans stay safe.</small></span></button></section><p class="px-foot"><button type="button" data-px>Made with ♡ by Pixies</button></p>`}
 let DL=null,DK=null,DKstate='';
 function installPanel(){const live=!!window.claude?.use;
  const desk=DKstate==='available'?`<button class="btn" data-act="install">${ic('plus')} Install as a desktop app</button>`:DKstate==='installed'?`<button class="btn soft" data-act="openapp">Open the FairyHost desktop app</button>`:'';
@@ -1853,5 +1866,10 @@ document.addEventListener('click',e=>{const o=document.getElementById('pxOv');if
 </script>
 <div class="px-ov" id="pxOv" hidden><div class="px-card" role="dialog" aria-label="Pixies"><div class="px-t">Pixies</div><h3>Loving FairyHost? ✨</h3><p>Visit Pixies to discover a whole world of magic.</p><a class="px-go" href="https://pixies-world.vercel.app/" target="_blank" rel="noopener">Visit Pixies ✨</a><button class="px-x" type="button" data-pxclose>Maybe later</button></div></div>
 <script>(()=>{const no=e=>e.preventDefault();['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script>
+<script>(()=>{try{if(/[?&]v=\d/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-refresh]');if(!b)return;ev.preventDefault();b.disabled=true;const l=b.querySelector('[data-rl]')||b;l.textContent='Getting the latest…';
+ try{if('serviceWorker' in navigator){const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.update().catch(()=>{})))}}catch(e){}
+ try{if(window.caches){const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}}catch(e){}
+ location.replace(location.pathname+'?v='+Date.now()+location.hash)})})();</script>
 </body>
 </html>

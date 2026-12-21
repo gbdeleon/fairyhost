@@ -657,6 +657,27 @@ html.npopen,html.npopen body{overflow:hidden}
 .itl .iti{transition:transform .16s ease}
 .itl .iti.drag{transition:none;z-index:5;background:var(--card);box-shadow:0 10px 26px rgba(176,72,116,.22);border-radius:16px}
 .itl .iti.drag .itgrip{color:#fff;background:var(--rose)}.itl .iti.drag .tpk{opacity:0}
+
+/* full plan report */
+.rp .rpbody{flex:1;overflow-y:auto;padding:14px 0 10px;-webkit-overflow-scrolling:touch}
+.rpsec{background:var(--card);border-radius:22px;padding:16px 18px;margin:0 0 14px;box-shadow:0 4px 18px rgba(176,72,116,.08)}
+.rpsec h3{display:flex;align-items:baseline;gap:8px;margin:0 0 10px;font-size:20px;color:var(--plum)}.rpsec h3 span{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.rpsec h4{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.rprow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.rprow:last-child{border-bottom:0}
+.rprow span{color:var(--muted);font-weight:600}.rprow b{text-align:right;color:var(--plum)}
+.rpnote{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--bg2);font-size:14.5px;white-space:pre-wrap}
+.rptask{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:baseline;padding:5px 0;font-size:15px}
+.rptask i{font-style:normal;color:var(--rose);font-weight:700}.rptask small{color:var(--muted);font-weight:600;white-space:nowrap}
+.rptask.done span{text-decoration:line-through;color:var(--muted)}
+.rpstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.rpstats div{background:var(--bg2);border-radius:14px;padding:10px 6px;text-align:center}
+.rpstats b{display:block;font-size:18px;color:var(--plum)}.rpstats span{font-size:12px;color:var(--muted);font-weight:600}
+.rpit{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}.rpit:last-of-type{border-bottom:0}.rpit b{color:var(--rose)}
+.rpnotes{padding:10px 12px;border-radius:14px;background:var(--bg2);font-size:15px;line-height:1.55}
+.rpnotes font[size="1"]{font-size:11px}.rpnotes font[size="2"]{font-size:13.5px}.rpnotes font[size="4"]{font-size:19px}.rpnotes font[size="5"]{font-size:24px}.rpnotes font[size="6"]{font-size:30px}.rpnotes font[size="7"]{font-size:38px}
+.rpg{display:grid;gap:2px;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:14.5px}.rpg b{font-size:13.5px}
+.rpg.yes{background:#e9f6ec}.rpg.yes b{color:#2f7a45}.rpg.maybe{background:#fff4dd}.rpg.maybe b{color:#9a6a00}.rpg.no{background:#fdecec}.rpg.no b{color:#a33b3b}.rpg.wait{background:var(--bg2)}.rpg.wait b{color:var(--muted)}
+.rpnone{margin:0;color:var(--muted);font-size:14.5px}.rpfoot{text-align:center;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:6px 0 0}
+@media print{html.npopen body>*:not(#npage){display:none!important}#npage{position:static!important;height:auto!important;background:#fff}.rp .rpbody{overflow:visible}.rpprint,.npb{display:none!important}.rpsec{box-shadow:none;border:1px solid #eed;break-inside:avoid}}
 /* tweaks 18 Dec: sort dropdown, one-line itinerary */
 .sortdd{position:relative;order:0}
 .sortdd summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--plum);font-weight:700;font-size:14px;white-space:nowrap}
@@ -902,7 +923,7 @@ other:'M12 3c.6 4 2 6 6 6.5-4 .5-5.4 2.5-6 6.5-.6-4-2-6-6-6.5 4-.5 5.4-2.5 6-6.5
 list:'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2 2.3-2.2M4 18l1.2 1.2 2.3-2.2',purse:'M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM8 8V6a4 4 0 0 1 8 0v2M15 14h2',
 heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',sun:'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',moon:'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',auto:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18'};
 const IMGS=n=>'img/'+n;
-Object.assign(P,{refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',share:'M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
+Object.assign(P,{print:'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',share:'M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',dots:'M5 12h.01M12 12h.01M19 12h.01',pin:'M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',pencil:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',flag:'M6 21V4h11l-2 4 2 4H6',dress:'M9 3h6l-1 4 4 13H6l4-13zM10 7h4',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13.5a7.5 7.5 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.6 7.6 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 2.6-1.5l2.4 1 2-3.4z',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M17 11a2.5 2.5 0 1 0 0-5M16 14a5 5 0 0 1 5 6'});
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]||P.other}"/></svg>`;
 
 /* fairies: id, name, title, loves, hue, sat, accent lightness */
@@ -1110,6 +1131,27 @@ function cleanNote(html){const d=new DOMParser().parseFromString('<div>'+(html||
 const NOTEBAR=[['bold','<b>B</b>','Bold'],['italic','<i style="font-family:Georgia,serif">I</i>','Italic'],['underline','<u>U</u>','Underline'],['sep'],
  ['justifyLeft','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>','Align left'],['justifyCenter','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>','Align center'],['justifyRight','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>','Align right'],['sep'],
  ['bigger','<span class="aa">A<sup>+</sup></span>','Bigger text'],['smaller','<span class="aa sm">A<sup>−</sup></span>','Smaller text']];
+function planPage(id){const e=EV[id];if(!e)return;e.tasks=e.tasks||[];let pg=$('#npage');if(!pg){pg=document.createElement('div');pg.id='npage';document.body.appendChild(pg)}
+ const n=dd(e.date),st=stats(e),cats=[...allSecs(e.cats),{k:'other',n:'Other'}],d=pd(e.date),venue=[e.venue,e.location].filter(Boolean).join(' · ');
+ const row=(k,v)=>v?`<div class="rprow"><span>${k}</span><b>${v}</b></div>`:'';
+ const sec=(icon,title,body,extra='')=>`<section class="rpsec"><h3>${icon} ${title}${extra?`<span>${extra}</span>`:''}</h3>${body}</section>`;
+ const details=sec('✨','Event details',`${row('Event',esc(e.name))}${row('Type',esc((TN[e.type]||'Celebration')+(e.yearly?' · Yearly':'')))}${row('Date',d?esc(WD[d.getDay()]+', '+fdate(e.date)):'Not set')}${row('Time',e.time?esc(niceTime(e.time)):'Not set')}${row('Countdown',e.celebrated?'Accomplished ★':n==null?'':n<0?'It sparkled!':n===0?'Today!':n+' day'+(n===1?'':'s')+' to go')}${row('Where',esc(venue))}${row('Theme',esc(e.theme||''))}${row('Dress code',esc(e.dress||''))}${e.notes?`<p class="rpnote">${esc(e.notes)}</p>`:''}`);
+ const groups=cats.filter(c=>e.tasks.some(t=>t.sec===c.k));
+ const check=sec('📋','Checklist',groups.length?groups.map(g=>`<h4>${esc(g.n)}</h4>${e.tasks.filter(t=>t.sec===g.k).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(t=>`<div class="rptask ${t.status==='done'?'done':''}"><i>${t.status==='done'?'✓':'○'}</i><span>${esc(t.title)}</span><small>${t.due?esc(fdate(t.due)):'No due date'}</small></div>`).join('')}`).join(''):'<p class="rpnone">No to-dos yet.</p>',`${st.done} of ${st.n} done`);
+ const b=+e.budget||0,items=e.tasks.filter(costItem),tot=items.reduce((a,t)=>a+amt(t),0),over=b&&tot>b;
+ const budget=sec('💰','Budget',`<div class="rpstats"><div><b>${money(b)}</b><span>Budget</span></div><div><b>${money(tot)}</b><span>Items total</span></div><div><b ${over?'style="color:var(--late)"':''}>${money(Math.abs(b-tot))}</b><span>${over?'Over budget':'Left to spend'}</span></div></div>
+  ${(()=>{const w=items.filter(t=>amt(t)).sort((x,y)=>amt(y)-amt(x)),nc=items.length-w.length;return (w.length?w.map(t=>`<div class="rprow"><span>${esc(t.title)}</span><b>${money(amt(t))}</b></div>`).join(''):'<p class="rpnone">No costs added yet.</p>')+(nc?`<p class="rpnone" style="margin-top:8px">+ ${nc} booking${nc>1?'s':''} or item${nc>1?'s':''} to buy without a cost yet</p>`:'')})()}`);
+ const it=itinSorted(e),nh=e.itnotesHtml!=null?cleanNote(e.itnotesHtml):(e.itnotes?esc(e.itnotes).replace(/\n/g,'<br>'):'');
+ const itin=sec('🕰️','Itinerary',`${it.length?it.map(x=>`<div class="rpit"><b>${x.time?esc(niceTime(x.time)):'—'}</b><span>${esc(x.title||'')}</span></div>`).join(''):'<p class="rpnone">No itinerary yet.</p>'}${nh?`<h4>📝 Notes</h4><div class="rpnotes">${nh}</div>`:''}`);
+ const G=e.guests||[],by=k=>G.filter(x=>x.rsvp===k),pend=G.filter(x=>!['yes','no','maybe'].includes(x.rsvp));
+ const list=(lab,arr,cls)=>arr.length?`<div class="rpg ${cls}"><b>${lab} (${arr.length})</b><span>${arr.map(x=>esc(x.name)).join(', ')}</span></div>`:'';
+ const guests=sec('💌','Guests',`<div class="rpstats"><div><b>${e.guestsExpected||'—'}</b><span>Expected</span></div><div><b>${G.length}</b><span>Invited</span></div><div><b>${by('yes').length}</b><span>Coming</span></div></div>
+  ${G.length?list('Yes, coming',by('yes'),'yes')+list('Maybe',by('maybe'),'maybe')+list("Can't make it",by('no'),'no')+list('Waiting for reply',pend,'wait'):'<p class="rpnone">No guests added yet.</p>'}${e.gnote?`<p class="rpnote">❗ ${esc(e.gnote)}</p>`:''}`);
+ pg.innerHTML=`<div class="np rp"><header class="nph"><button class="npb" data-npclose aria-label="Back">${ic('back')}</button><div><h2>${esc(e.name)}</h2><p>Full plan · ${esc(fdate(e.date))}${e.time?' · '+esc(niceTime(e.time)):''}</p></div><button class="npb rpprint" data-rpprint aria-label="Print or save as PDF" title="Print or save as PDF">${ic('print')}</button></header>
+ <div class="rpbody">${details}${check}${budget}${itin}${guests}<p class="rpfoot">Made with FairyHost by Pixies ✨</p></div></div>`;
+ pg.hidden=false;pg.scrollTop=0;document.documentElement.classList.add('npopen');
+ pg.querySelector('[data-rpprint]').onclick=()=>window.print();
+ pg.querySelector('[data-npclose]').onclick=()=>{pg.hidden=true;document.documentElement.classList.remove('npopen')}}
 function notesPage(id){const e=EV[id];if(!e)return;let pg=$('#npage');if(!pg){pg=document.createElement('div');pg.id='npage';document.body.appendChild(pg)}
  const start=e.itnotesHtml!=null?cleanNote(e.itnotesHtml):esc(e.itnotes||'').replace(/\n/g,'<br>');
  pg.innerHTML=`<div class="np"><header class="nph"><button class="npb" data-npclose aria-label="Back">${ic('back')}</button><div><h2>${esc(e.name)}</h2><p>${esc(fdate(e.date))}${e.time?' · '+esc(niceTime(e.time)):''}</p></div><span class="npsv" id="npsv">Saved ♡</span></header>
@@ -1403,7 +1445,7 @@ function vEvent(id){const e=EV[id];if(!e)return `<section class="panel empty">Th
   ${(()=>{const sp=tdSplit(ts),sel=sp[EF]||ts;return `<div class="ovth evth"><h3>${ic('list')}Event Checklist<span class="evpct">${s.done} of ${s.n}</span></h3><div class="ovchips">${tdChips(sp,EF,'ef')}</div></div><div class="bar2" style="margin:12px 4px 4px"><i style="width:${s.pct}%"></i></div>
   <div class="ovrows">${sel.slice(0,10).map(t=>tdRow(e,t,'etab',false,true)).join('')||tdNone(EF,ts.length)}</div>${sel.length>10?`<button class="ovlink ovmore" data-act="etab" data-v="todo">See all ${sel.length} to-dos ${ARW}</button>`:''}`})()}
   <div class="rvtot"><span>Total amount</span><b>${money(e.budget)}</b></div>
-  <div class="nav"><button class="btn ghost" data-act="etab" data-v="todo">View Full Plan</button><button class="btn" data-act="addtask">Add Task ${ic('plus')}</button></div>
+  <div class="nav"><button class="btn ghost" data-act="fullplan" data-id="${esc(e.id)}">View Full Plan</button><button class="btn" data-act="addtask">Add Task ${ic('plus')}</button></div>
   ${e.celebrated?`<div class="done-banner"><span><b>★ Accomplished!</b> You created magic! You earned 5 stars for this celebration.</span><button class="btn ghost" data-act="uncelebrate" data-id="${esc(e.id)}">↺ Undo</button></div>`:`<div class="done-banner"><span><b>Did the magic happen?</b> Mark it accomplished to earn 5★.</span><button class="btn gold" data-act="celebrate" data-id="${esc(e.id)}">★ Mark accomplished</button></div>`}`}
  if(ETAB==='bookings'){const bk=e.tasks.filter(t=>t.kind==='book');
   h+=`<div class="sum" style="margin:6px 0"><h3 style="font-size:22px">Bookings & payments</h3><span style="color:var(--rose)">${bk.filter(t=>t.status==='booked'||t.status==='done').length} of ${bk.length} secured</span></div>
@@ -1750,6 +1792,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
  if(a==='itmv'){const e=EV[id],it=itinSorted(e),i=it.findIndex(x=>x.id===b.dataset.i),j=i+(+b.dataset.v);if(i<0||j<0||j>=it.length)return;
   const A=it[i],B=it[j];['title','note','done'].forEach(k=>{const t=A[k];A[k]=B[k];B[k]=t});save(e);return render()}
  if(a==='itnotes')return notesPage(id);
+ if(a==='fullplan')return planPage(id);
  if(a==='itdel'){const e=EV[id];e.itin=(e.itin||[]).filter(x=>x.id!==b.dataset.i);save(e);return render()}
  if(a==='itsuggest'){const e=EV[id],st=e.time||'18:00';e.itin=(ITIN[e.type]||ITIN.other).map(([m,t])=>({id:uid(),time:snap30(addMin(st,m)),title:t,note:'',done:false}));save(e);render();return toast(`A starting plan from ${e.time?niceTime(e.time):'6:00 PM'}. Change anything you like ♡`)}
  if(a==='invcopy'){const c=inviteDlg.cur;copyText($('#invtxt').value);c&&c.mark();return}

@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>You're invited ✨</title>
 <meta name="description" content="Tap to open your invitation 💌">
-<meta property="og:type" content="website"><meta property="og:site_name" content="FairyHost by Pixies">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fairyhost-app.vercel.app/invite.html"><meta property="og:site_name" content="FairyHost by Pixies">
 <meta property="og:title" content="You're invited ✨"><meta property="og:description" content="Tap to open your invitation 💌">
 <meta property="og:image" content="https://fairyhost-app.vercel.app/inv-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://fairyhost-app.vercel.app/inv-share.jpg">
@@ -21,7 +21,7 @@ body{font-family:Quicksand,system-ui,sans-serif;color:#7A264E;background:radial-
 .btn.soft{background:#fff;color:#953563;box-shadow:0 4px 14px rgba(184,79,123,.15)}
 .foot{margin-top:22px;font-size:13px;color:#b27a93}.foot a{color:#953563;font-weight:700}
 .bad{padding:40px 20px}.bad h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;margin:0}
-</style></head><body>
+html,body{max-width:100%;overflow-x:hidden}html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style></head><body>
 <div class="wrap" id="w">
  <div class="card" id="card"><p>Opening your invitation… ✨</p></div>
  <div class="btns" id="btns" hidden><button class="btn" id="save">💾 Save invitation</button><button class="btn soft" id="share" hidden>Share</button></div>
@@ -39,4 +39,5 @@ body{font-family:Quicksand,system-ui,sans-serif;color:#7A264E;background:radial-
   document.getElementById('save').onclick=()=>{if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{})}else{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}};
  }catch(e){box.innerHTML='<p>Could not open the invitation. Please refresh ♡</p>'}})();
 </script>
+<script>(()=>{const no=e=>e.preventDefault();['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script>
 </body></html>

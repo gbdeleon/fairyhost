@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Introducing FairyHost by Pixies</title>
 <meta name="description" content="Your little fairy party planner. Plan the magic. Celebrate the moments.">
 <meta name="theme-color" content="#FCE6EF">
@@ -44,7 +44,7 @@ video{width:100%;height:100%;display:block;object-fit:cover}
 .note{font-size:13px;opacity:.7;margin-top:10px;text-align:center}
 .tip{max-width:400px;margin:14px auto 0;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.75);font-size:13.5px;line-height:1.45;text-align:center;box-shadow:0 8px 20px -14px rgba(0,0,0,.35)}
 .tip b{font-weight:800}
-</style>
+html,body{max-width:100%;overflow-x:hidden}html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
 </head>
 <body>
   <h1>FairyHost</h1>
@@ -62,5 +62,6 @@ video{width:100%;height:100%;display:block;object-fit:cover}
   v.addEventListener("volumechange", function () { if (!v.muted) s.hidden = true; });
   var p = v.play(); if (p && p.catch) p.catch(function () {});
 </script>
+<script>(()=>{const no=e=>e.preventDefault();['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script>
 </body>
 </html>

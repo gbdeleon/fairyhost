@@ -640,8 +640,15 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .nph div{flex:1;min-width:0}.nph h2{margin:0;font-family:var(--f-script,"Great Vibes"),cursive;font-weight:400;font-size:32px;line-height:1.1;color:var(--plum)}
 .nph p{margin:2px 0 0;color:var(--muted);font-weight:600;font-size:14px}.npsv{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
 .npb{width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--plum);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);flex:none}
-#npt{flex:1;margin-top:14px;width:100%;border:0;border-radius:22px;background:var(--card);padding:18px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink,#5b2340);resize:none;box-shadow:0 4px 18px rgba(176,72,116,.08)}
-#npt:focus{outline:2px solid color-mix(in srgb,var(--rose) 40%,transparent)}
+#npt{flex:1;margin-top:14px;width:100%;border-radius:22px 22px 0 0;background:var(--card);padding:18px;font-size:16px;line-height:1.6;color:var(--ink,#5b2340);box-shadow:0 4px 18px rgba(176,72,116,.08);overflow-y:auto;-webkit-user-select:text;user-select:text;word-wrap:break-word;outline:none}
+#npt.empty:before{content:attr(data-ph);color:var(--muted);pointer-events:none}
+#npt font[size="1"]{font-size:11px}#npt font[size="2"]{font-size:13.5px}#npt font[size="3"]{font-size:16px}#npt font[size="4"]{font-size:19px}#npt font[size="5"]{font-size:24px}#npt font[size="6"]{font-size:30px}#npt font[size="7"]{font-size:38px}
+.npbar{display:flex;align-items:center;justify-content:space-between;gap:2px;background:var(--card);border-top:1px dashed var(--line);border-radius:0 0 22px 22px;padding:8px 10px;box-shadow:0 4px 18px rgba(176,72,116,.08)}
+.npbar button{flex:1;min-width:0;height:40px;border:0;border-radius:12px;background:none;color:var(--plum);font:inherit;font-size:18px;cursor:pointer;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+.npbar button.on{background:color-mix(in srgb,var(--rose) 18%,transparent);color:var(--rose)}
+.npbar button svg.i{width:20px;height:20px}.npbar .aa{font-weight:700;font-size:19px}.npbar .aa.sm{font-size:14px}.npbar sup{font-size:.6em;margin-left:1px}
+.npsep{width:1px;height:22px;background:var(--line);flex:none}
+
 html.npopen,html.npopen body{overflow:hidden}
 .srbtn{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:inherit}.srbtn:disabled{opacity:.7}
 
@@ -1096,13 +1103,31 @@ document.addEventListener('pointerdown',ev=>{const g=ev.target.closest('.itgrip'
  const up=()=>{g.removeEventListener('pointermove',move);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);
   rows.forEach(r=>{r.style.transform='';r.classList.remove('drag')});if(to!==from)itReorder(g.dataset.id,from,to)};
  g.addEventListener('pointermove',move);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
+function cleanNote(html){const d=new DOMParser().parseFromString('<div>'+(html||'')+'</div>','text/html'),OK=/^(B|STRONG|I|EM|U|DIV|P|BR|SPAN|FONT)$/;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3)return;if(c.nodeType!==1||!OK.test(c.tagName)){if(c.nodeType===1&&!/^(SCRIPT|STYLE|IFRAME|OBJECT)$/.test(c.tagName)){walk(c);c.replaceWith(...c.childNodes)}else c.remove();return}
+  const ta=c.style&&c.style.textAlign,fs=c.getAttribute('size');[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(/^(left|right|center)$/.test(ta))c.style.textAlign=ta;if(c.tagName==='FONT'&&/^[1-7]$/.test(fs))c.setAttribute('size',fs);walk(c)})};
+ const root=d.body.firstChild;walk(root);return root.innerHTML}
+const NOTEBAR=[['bold','<b>B</b>','Bold'],['italic','<i style="font-family:Georgia,serif">I</i>','Italic'],['underline','<u>U</u>','Underline'],['sep'],
+ ['justifyLeft','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg>','Align left'],['justifyCenter','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>','Align center'],['justifyRight','<svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>','Align right'],['sep'],
+ ['bigger','<span class="aa">A<sup>+</sup></span>','Bigger text'],['smaller','<span class="aa sm">A<sup>−</sup></span>','Smaller text']];
 function notesPage(id){const e=EV[id];if(!e)return;let pg=$('#npage');if(!pg){pg=document.createElement('div');pg.id='npage';document.body.appendChild(pg)}
+ const start=e.itnotesHtml!=null?cleanNote(e.itnotesHtml):esc(e.itnotes||'').replace(/\n/g,'<br>');
  pg.innerHTML=`<div class="np"><header class="nph"><button class="npb" data-npclose aria-label="Back">${ic('back')}</button><div><h2>${esc(e.name)}</h2><p>${esc(fdate(e.date))}${e.time?' · '+esc(niceTime(e.time)):''}</p></div><span class="npsv" id="npsv">Saved ♡</span></header>
- <textarea id="npt" placeholder="Write anything here: who brings what, the playlist, the cake order, little reminders…">${esc(e.itnotes||'')}</textarea></div>`;
- pg.hidden=false;document.documentElement.classList.add('npopen');const ta=$('#npt'),sv=$('#npsv');let tm;
- ta.addEventListener('input',()=>{sv.textContent='Saving…';clearTimeout(tm);tm=setTimeout(()=>{e.itnotes=ta.value;save(e);sv.textContent='Saved ♡'},400)});
- pg.querySelector('[data-npclose]').onclick=()=>{clearTimeout(tm);e.itnotes=ta.value;save(e);pg.hidden=true;document.documentElement.classList.remove('npopen');render()};
- setTimeout(()=>ta.focus(),50)}
+ <div id="npt" contenteditable="true" role="textbox" aria-multiline="true" data-ph="Write anything here: who brings what, the playlist, the cake order, little reminders…">${start}</div>
+ <div class="npbar" role="toolbar" aria-label="Text format">${NOTEBAR.map(([c,h,l])=>c==='sep'?'<span class="npsep"></span>':`<button type="button" data-fmt="${c}" aria-label="${l}" title="${l}">${h}</button>`).join('')}</div></div>`;
+ pg.hidden=false;document.documentElement.classList.add('npopen');const ed=$('#npt'),sv=$('#npsv'),bar=pg.querySelector('.npbar');let tm;
+ try{document.execCommand('styleWithCSS',false,false)}catch(_){}
+ const put=()=>{e.itnotesHtml=cleanNote(ed.innerHTML);e.itnotes=ed.innerText.trim();save(e);sv.textContent='Saved ♡'};
+ const changed=()=>{sv.textContent='Saving…';clearTimeout(tm);tm=setTimeout(put,400);ed.classList.toggle('empty',!ed.innerText.trim())};
+ const states=()=>{bar.querySelectorAll('[data-fmt]').forEach(b=>{const c=b.dataset.fmt;let on=false;try{if(!/bigger|smaller/.test(c))on=document.queryCommandState(c)}catch(_){}b.classList.toggle('on',on)})};
+ ed.addEventListener('input',()=>{changed();states()});document.addEventListener('selectionchange',states);ed.classList.toggle('empty',!ed.innerText.trim());
+ bar.addEventListener('pointerdown',ev=>{if(ev.target.closest('[data-fmt]'))ev.preventDefault()});
+ bar.addEventListener('click',ev=>{const b=ev.target.closest('[data-fmt]');if(!b)return;ev.preventDefault();if(document.activeElement!==ed)ed.focus();const c=b.dataset.fmt;
+  if(c==='bigger'||c==='smaller'){let v=parseInt(document.queryCommandValue('fontSize'))||3;v=Math.max(1,Math.min(7,v+(c==='bigger'?1:-1)));document.execCommand('fontSize',false,String(v))}
+  else document.execCommand(c,false,null);changed();states()});
+ const vv=window.visualViewport,fit=()=>{if(!vv)return;pg.style.height=vv.height+'px';pg.style.top=vv.offsetTop+'px'};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+ pg.querySelector('[data-npclose]').onclick=()=>{clearTimeout(tm);put();if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}document.removeEventListener('selectionchange',states);pg.hidden=true;pg.style.height='';pg.style.top='';document.documentElement.classList.remove('npopen');render()};
+ setTimeout(()=>ed.focus(),50)}
 function itinText(e){const d=pd(e.date),venue=(e.location||'').trim()||(e.venue||'').trim(),it=itinSorted(e);
  const L=[`✨ ${e.name} ✨`,`🗓️ Itinerary${d?' · '+WD[d.getDay()]+', '+fdate(e.date):''}`];if(venue)L.push(`📍 ${venue}`);if((e.dress||'').trim())L.push(`👗 ${e.dress.trim()}`);L.push('');
  it.forEach(x=>L.push(`${x.time?'⏰ '+niceTime(x.time):'•'}  ${x.title||''}`));L.push('','See you there! 💕');return L.join('\n')}
